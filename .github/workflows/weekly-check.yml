@@ -1,0 +1,72 @@
+name: Weekly check
+
+# Every Monday: run the tests, load the extension in Chromium, check that the
+# website and Gumroad's license API respond. Opens (or comments on) an issue
+# labelled "weekly-check" if something fails.
+on:
+  schedule:
+    - cron: '17 14 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Unit tests
+        id: unit
+        continue-on-error: true
+        run: npm test
+      - name: Build
+        id: build
+        continue-on-error: true
+        run: npm run build
+      - name: Browser test
+        id: e2e
+        continue-on-error: true
+        run: npx playwright install --with-deps chromium && npm run test:e2e
+      - name: Website responds
+        id: site
+        continue-on-error: true
+        run: |
+          URL=$(node -p "require('./site/config.json').baseUrl")/
+          code=$(curl -s -o /dev/null -w '%{http_code}' -L "$URL")
+          echo "website $URL -> $code"; test "$code" = 200
+      - name: Gumroad license API responds
+        id: gumroad
+        continue-on-error: true
+        run: |
+          # A made-up key must get a JSON "success": false answer (HTTP 404), which proves the API is up.
+          body=$(curl -s -w '\n%{http_code}' -X POST https://api.gumroad.com/v2/licenses/verify \
+            -d product_id=weekly-check -d license_key=WEEKLY-CHECK -d increment_uses_count=false)
+          code=$(echo "$body" | tail -1); json=$(echo "$body" | head -n -1)
+          echo "gumroad -> $code $json"
+          echo "$json" | grep -q '"success":false' && [ "$code" -lt 500 ]
+      - name: Report problems
+        if: steps.unit.outcome == 'failure' || steps.build.outcome == 'failure' || steps.e2e.outcome == 'failure' || steps.site.outcome == 'failure' || steps.gumroad.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          body="Weekly check failed on $(date -u +%F).
+
+          - Unit tests: ${{ steps.unit.outcome }}
+          - Build and policy checks: ${{ steps.build.outcome }}
+          - Extension loads in Chromium: ${{ steps.e2e.outcome }}
+          - Website responds: ${{ steps.site.outcome }}
+          - Gumroad license API responds: ${{ steps.gumroad.outcome }}
+
+          Log: $RUN_URL"
+          gh label create weekly-check --color D93F0B --description "Automated weekly check" 2>/dev/null || true
+          num=$(gh issue list --label weekly-check --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then gh issue comment "$num" --body "$body"; else gh issue create --title "Weekly check failed" --label weekly-check --body "$body"; fi
+          exit 1

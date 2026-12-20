@@ -26,6 +26,9 @@ jobs:
       - name: Install Chromium for the browser test
         run: npx playwright install --with-deps chromium
       - name: Load the extension in Chromium
+        env:
+          TEST_LICENSE_KEY: ${{ secrets.TEST_LICENSE_KEY }}
+          TEST_LICENSE_EXPECT: ${{ vars.TEST_LICENSE_EXPECT }}
         run: npm run test:e2e
       - uses: actions/upload-artifact@v7
         with:

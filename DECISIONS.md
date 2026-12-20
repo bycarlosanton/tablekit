@@ -50,3 +50,12 @@ Por qué: El dueño eligió crear un Gmail solo para TableKit, reenviado a su Gm
 
 ## 2026-12-20 — Aceptación de la Fase 3: compra con código de descuento del 100%
 Por qué: lo pidió el dueño. La compra de creador con sesión iniciada queda como alternativa.
+
+## 2026-12-20 — Publicación automática con la API v2 de la Chrome Web Store
+Por qué: la API v1.1 se apaga el 30 de junio de 2027 (guía de migración de Google). El workflow Release sube y envía a revisión solo si existen los secrets CWS_*; si no, deja el .zip en el GitHub Release para subirlo a mano.
+
+## 2026-12-20 — Revisión semanal en GitHub Actions
+Por qué: corre gratis, sin depender de esta sesión. Prueba, compila, carga la extensión en Chromium, revisa la web y que la API de licencias de Gumroad responda con una clave inventada; si algo falla abre o comenta un issue con la etiqueta weekly-check.
+
+## 2026-12-20 — Prueba real de licencia en CI con un secret
+Por qué: desde este entorno no se puede llamar a api.gumroad.com. Si el dueño guarda la clave de la compra de prueba como secret TEST_LICENSE_KEY, el CI activa Pro en Chromium contra Gumroad de verdad. La clave nunca se escribe en el repositorio.

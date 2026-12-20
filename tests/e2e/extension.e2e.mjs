@@ -58,7 +58,19 @@ try {
   assert.deepEqual(grid.rows, [['Ticker', 'Qty'], ['AAA', '10'], ['BBB', '20']]);
   console.log('extraction ok');
 
-  // 4. Service worker has no errors.
+  // 4. Optional: real Gumroad license check (set the TEST_LICENSE_KEY repository secret).
+  if (process.env.TEST_LICENSE_KEY) {
+    const expect = process.env.TEST_LICENSE_EXPECT || 'pro';
+    const res = await popup.evaluate((key) => chrome.runtime.sendMessage({ type: 'license:activate', key }), process.env.TEST_LICENSE_KEY);
+    console.log('license activation result:', JSON.stringify({ pro: res.pro, error: res.error }));
+    if (expect === 'pro') assert.equal(res.pro, true, `test license should unlock Pro (error: ${res.error})`);
+    else assert.equal(res.error, expect, `test license should be rejected as ${expect}`);
+    console.log('gumroad license ok');
+  } else {
+    console.log('gumroad license check skipped (no TEST_LICENSE_KEY secret)');
+  }
+
+  // 5. Service worker has no errors.
   assert.deepEqual(errors, []);
   console.log('E2E PASSED');
 } catch (err) {
