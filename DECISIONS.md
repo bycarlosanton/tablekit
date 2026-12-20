@@ -34,13 +34,19 @@ Por qué: evita inyección de fórmulas al abrir el CSV en una hoja de cálculo;
 Por qué: el repositorio es público por requisito (GitHub Actions y Pages gratis). Se acepta que alguien técnico pueda saltarse la verificación; la venta está en la comodidad, las actualizaciones y el soporte.
 
 ## 2026-12-20 — Repositorio creado privado; falta hacerlo público
-Por qué: la herramienta de esta sesión solo permite crear repositorios privados. Carlos lo cambia a público en Settings → General → Danger Zone → Change visibility. Hasta entonces Actions consume minutos gratis del plan privado y GitHub Pages no se puede activar (requiere repositorio público en cuentas gratis).
+Por qué: la herramienta de esta sesión solo permite crear repositorios privados. El dueño lo cambia a público en Settings → General → Danger Zone → Change visibility. Hasta entonces Actions consume minutos gratis del plan privado y GitHub Pages no se puede activar (requiere repositorio público en cuentas gratis).
 
 ## 2026-12-20 — Producto de Gumroad, enlace de compra y correo de soporte quedan como marcadores
-Por qué: dependen de cuentas de Carlos. Se cambian en src/config.js; mientras tengan "REPLACE_", la extensión dice que la venta de Pro abre pronto y todo lo gratis funciona.
+Por qué: dependen de cuentas del dueño. Se cambian en src/config.js; mientras tengan "REPLACE_", la extensión dice que la venta de Pro abre pronto y todo lo gratis funciona.
 
 ## 2026-12-20 — Reembolso de 14 días sin preguntas
 Por qué: es lo habitual en extensiones de pago único, da confianza para comprar y evita disputas (que cuestan más que un reembolso). La extensión apaga Pro en licencias reembolsadas.
 
 ## 2026-12-20 — La prueba de compra se hace como creador con sesión iniciada
 Por qué: Gumroad no cobra las compras del propio creador y advierte que pagar con tarjeta real puede suspender la cuenta. El código de descuento del 100% queda como alternativa.
+
+## 2026-12-20 — Correo de soporte: Gmail dedicado
+Por qué: El dueño eligió crear un Gmail solo para TableKit, reenviado a su Gmail con una etiqueta, para no publicar su correo personal en la web, la ficha ni la política de privacidad. Mientras no exista, la web y la extensión muestran un marcador ("correo de soporte muy pronto"). Se cambia en `site/config.json` y `src/config.js`.
+
+## 2026-12-20 — Aceptación de la Fase 3: compra con código de descuento del 100%
+Por qué: lo pidió el dueño. La compra de creador con sesión iniciada queda como alternativa.

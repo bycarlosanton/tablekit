@@ -109,15 +109,16 @@ Reembolso en 14 días sin preguntas. Responde a tu recibo o escribe a soporte de
 
 ## 7. Prueba de compra de punta a punta (sin cobrar dinero real)
 
-Gumroad no te cobra si compras tu propio producto con tu sesión iniciada. **No pagues con una tarjeta real**: Gumroad puede suspender la cuenta por comprar sus propios productos.
+La Fase 3 se da por buena solo cuando esta compra de prueba desbloquea Pro. **No pagues con una tarjeta real**: Gumroad puede suspender la cuenta por comprar sus propios productos.
 
-1. Con tu sesión de Gumroad iniciada, abre la página pública del producto y haz clic en **I want this!**
-2. En el pago aparece un aviso de que es una compra de prueba y no se cobra. Haz clic en **Pay**.
+1. En Gumroad: **Checkout → Discounts → New discount**. Código: `TESTPRO100`, **100%** de descuento, solo para TableKit Pro, **Limit quantity: 1**.
+2. Abre la página pública del producto, haz clic en **I want this!**, escribe el código `TESTPRO100` y completa la compra de $0.
 3. Te llega el recibo con la clave de licencia.
-4. Mándame la clave por aquí (es de una venta de prueba de $0, no da acceso a tu cuenta). Yo la verifico contra la API de Gumroad y la pruebo en la extensión.
-5. Después, si quieres probar el reembolso: en **Sales**, abre esa venta y haz clic en **Refund**. Con la clave reembolsada, Pro debe apagarse.
+4. Mándame la clave por aquí (es de una venta de prueba de $0 y no da acceso a tu cuenta). Yo la verifico contra la API de Gumroad, confirmo que no cuenta como reembolsada y la pruebo en la extensión con el product_id real.
+5. Para probar el reembolso: en **Sales**, abre esa venta y haz clic en **Refund**. Me avisas y confirmo que Gumroad la marca como reembolsada y que la extensión apaga Pro.
+6. Al terminar, borra o desactiva el código `TESTPRO100`.
 
-Alternativa: crea un código de descuento del 100% en **Checkout → Discounts**, limitado a 1 uso, y compra con él.
+Alternativa si el código de 100% no te deja terminar: con tu sesión de Gumroad iniciada, compra tu propio producto; Gumroad muestra un aviso de compra de prueba y no cobra.
 
 ## 8. Lo que no se toca
 
