@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TableKit</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img src="icons/icon-32.png" alt="" width="20" height="20" />
+        <span>TableKit</span>
+        <span id="pro-badge" class="badge" hidden>PRO</span>
+      </div>
+      <button id="get-pro" class="btn btn-primary btn-small" type="button" data-i18n="getPro"></button>
+    </header>
+
+    <main>
+      <p id="status" class="status" role="status" aria-live="polite" data-i18n="scanning"></p>
+
+      <section id="toolbar" class="toolbar" hidden>
+        <label class="field">
+          <span data-i18n="numberFormat"></span>
+          <select id="number-format">
+            <option value="auto" data-i18n="numberFormatAuto"></option>
+            <option value="dot">1,234.56</option>
+            <option value="comma">1.234,56</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="csvDelimiter"></span>
+          <select id="delimiter">
+            <option value="auto" data-i18n="numberFormatAuto"></option>
+            <option value=",">,</option>
+            <option value=";">;</option>
+            <option value="tab">Tab</option>
+          </select>
+        </label>
+        <button id="export-all" class="btn btn-secondary" type="button">
+          <span data-i18n="exportAllXlsx"></span> <span class="lock" aria-hidden="true">🔒</span>
+        </button>
+      </section>
+
+      <ul id="tables" class="tables"></ul>
+
+      <section id="upsell" class="panel upsell" hidden>
+        <h2 data-i18n="upsellTitle"></h2>
+        <ul class="bullets">
+          <li data-i18n="proFeatureXlsx"></li>
+          <li data-i18n="proFeatureFormats"></li>
+          <li data-i18n="proFeatureColumns"></li>
+          <li data-i18n="proFeatureAll"></li>
+          <li data-i18n="proFeatureGrids"></li>
+        </ul>
+        <p class="muted" id="upsell-price"></p>
+        <div class="row">
+          <button id="buy" class="btn btn-primary" type="button" data-i18n="buyPro"></button>
+          <button id="close-upsell" class="btn btn-ghost" type="button" data-i18n="notNow"></button>
+        </div>
+      </section>
+
+      <details id="license-box" class="panel license">
+        <summary data-i18n="licenseTitle"></summary>
+        <p id="license-state" class="muted"></p>
+        <form id="license-form" class="row">
+          <label class="sr-only" for="license-key" data-i18n="licensePlaceholder"></label>
+          <input id="license-key" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="licensePlaceholder" />
+          <button class="btn btn-secondary" type="submit" data-i18n="activate"></button>
+        </form>
+        <button id="remove-license" class="btn btn-ghost btn-small" type="button" data-i18n="removeLicense" hidden></button>
+      </details>
+    </main>
+
+    <footer class="foot">
+      <a id="help-link" href="#" target="_blank" rel="noopener" data-i18n="help"></a>
+      <span class="muted" data-i18n="privacyNote"></span>
+    </footer>
+
+    <template id="table-template">
+      <li class="card">
+        <div class="card-head">
+          <div>
+            <h3 class="card-title"></h3>
+            <p class="card-meta muted"></p>
+          </div>
+          <label class="check"><input type="checkbox" class="has-header" /> <span data-i18n="headerRow"></span></label>
+        </div>
+        <div class="preview" tabindex="0"><table></table></div>
+        <div class="actions">
+          <button class="btn btn-secondary act" data-act="copy" type="button" data-i18n="copy"></button>
+          <button class="btn btn-secondary act" data-act="csv" type="button">CSV</button>
+          <button class="btn btn-secondary act pro" data-act="xlsx" type="button">Excel <span class="lock" aria-hidden="true">🔒</span></button>
+          <button class="btn btn-secondary act pro" data-act="md" type="button">Markdown <span class="lock" aria-hidden="true">🔒</span></button>
+          <button class="btn btn-secondary act pro" data-act="json" type="button">JSON <span class="lock" aria-hidden="true">🔒</span></button>
+          <button class="btn btn-ghost act pro" data-act="columns" type="button"><span data-i18n="columns"></span> <span class="lock" aria-hidden="true">🔒</span></button>
+        </div>
+        <div class="columns-editor" hidden></div>
+      </li>
+    </template>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

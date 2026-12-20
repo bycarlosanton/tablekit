@@ -1,0 +1,221 @@
+{
+  "extName": {
+    "message": "TableKit – Exporta tablas a Excel, CSV y Markdown"
+  },
+  "extShortName": {
+    "message": "TableKit"
+  },
+  "extDescription": {
+    "message": "Copia cualquier tabla web o expórtala a CSV. Pro: Excel con números reales, Markdown, JSON y selector de columnas."
+  },
+  "actionTitle": {
+    "message": "Exportar las tablas de esta página"
+  },
+  "getPro": {
+    "message": "Obtener Pro"
+  },
+  "scanning": {
+    "message": "Buscando tablas en esta página…"
+  },
+  "numberFormat": {
+    "message": "Números"
+  },
+  "numberFormatAuto": {
+    "message": "Automático"
+  },
+  "csvDelimiter": {
+    "message": "Separador CSV"
+  },
+  "exportAllXlsx": {
+    "message": "Todas las tablas → Excel"
+  },
+  "upsellTitle": {
+    "message": "Desbloquea TableKit Pro"
+  },
+  "proFeatureXlsx": {
+    "message": "Excel (.xlsx) con números, %, dinero y fechas reales; entiende \"1.234,56\" y \"1,234.56\""
+  },
+  "proFeatureFormats": {
+    "message": "Exportación a Markdown y JSON"
+  },
+  "proFeatureColumns": {
+    "message": "Elige, reordena y renombra columnas"
+  },
+  "proFeatureAll": {
+    "message": "Todas las tablas de la página en un solo libro"
+  },
+  "proFeatureGrids": {
+    "message": "Tablas hechas sin <table> (cuadrículas de apps web)"
+  },
+  "upsellPrice": {
+    "message": "Un solo pago de $1. Sin suscripción. Actualizaciones de por vida."
+  },
+  "buyPro": {
+    "message": "Comprar Pro"
+  },
+  "notNow": {
+    "message": "Ahora no"
+  },
+  "licenseTitle": {
+    "message": "Licencia Pro"
+  },
+  "licensePlaceholder": {
+    "message": "Pega tu clave de licencia"
+  },
+  "activate": {
+    "message": "Activar"
+  },
+  "removeLicense": {
+    "message": "Quitar la licencia de este navegador"
+  },
+  "help": {
+    "message": "Ayuda"
+  },
+  "privacyNote": {
+    "message": "Tus tablas nunca salen de tu navegador."
+  },
+  "headerRow": {
+    "message": "Fila de encabezado"
+  },
+  "copy": {
+    "message": "Copiar"
+  },
+  "columns": {
+    "message": "Columnas"
+  },
+  "columnsHint": {
+    "message": "Desmarca para quitar una columna, escribe para renombrarla y usa las flechas para reordenar."
+  },
+  "includeColumn": {
+    "message": "Incluir la columna $1"
+  },
+  "columnN": {
+    "message": "Columna $1"
+  },
+  "renameColumn": {
+    "message": "Nuevo nombre para la columna $1"
+  },
+  "moveUp": {
+    "message": "Mover a la izquierda"
+  },
+  "moveDown": {
+    "message": "Mover a la derecha"
+  },
+  "tableSize": {
+    "message": "$1 filas × $2 columnas"
+  },
+  "divGrid": {
+    "message": "cuadrícula de app web (Pro)"
+  },
+  "truncated": {
+    "message": "primeras 100,000 filas"
+  },
+  "tableN": {
+    "message": "Tabla $1"
+  },
+  "licenseGrace": {
+    "message": "Pro está activo. No pudimos contactar a Gumroad para revisar tu licencia; sigue funcionando sin conexión $1 días más."
+  },
+  "licenseActive": {
+    "message": "Pro está activo (clave que termina en $1). ¡Gracias!"
+  },
+  "licenseRevoked": {
+    "message": "Esta licencia fue reembolsada o disputada, así que Pro está desactivado. Escribe a soporte si es un error."
+  },
+  "licenseOfflineExpired": {
+    "message": "Pro está en pausa: llevamos más de 3 semanas sin poder revisar tu licencia. Conéctate a internet y vuelve a abrir TableKit."
+  },
+  "licenseNone": {
+    "message": "Versión gratis. Pro es un solo pago de $1."
+  },
+  "salesNotOpen": {
+    "message": "La venta de Pro abre pronto. Todo lo gratis sigue funcionando."
+  },
+  "licenseNotFound": {
+    "message": "Esa clave no corresponde a una compra de TableKit Pro. Revisa que esté completa e inténtalo de nuevo."
+  },
+  "licenseRefunded": {
+    "message": "Esa compra fue reembolsada o disputada, así que no puede desbloquear Pro."
+  },
+  "licenseOffline": {
+    "message": "No pudimos contactar a Gumroad. Revisa tu conexión e inténtalo de nuevo."
+  },
+  "licenseEmpty": {
+    "message": "Primero pega la clave de licencia de tu recibo de Gumroad."
+  },
+  "copied": {
+    "message": "Copiado. Pégalo en Excel o Google Sheets."
+  },
+  "copyFailed": {
+    "message": "No se pudo copiar. Prueba con el botón CSV."
+  },
+  "cannotRead": {
+    "message": "Chrome no deja que las extensiones lean esta página (la configuración del navegador, la Chrome Web Store y los visores de PDF están protegidos). Abre una página web normal e inténtalo de nuevo."
+  },
+  "noTables": {
+    "message": "No encontramos tablas. Si la tabla aparece al hacer scroll, baja hasta ella y vuelve a hacer clic en el ícono de TableKit."
+  },
+  "oneTableFound": {
+    "message": "Se encontró 1 tabla."
+  },
+  "tablesFound": {
+    "message": "Se encontraron $1 tablas."
+  },
+  "checking": {
+    "message": "Revisando tu licencia…"
+  },
+  "proUnlocked": {
+    "message": "¡Pro desbloqueado!"
+  },
+  "welcomeTitle": {
+    "message": "TableKit está listo"
+  },
+  "welcomeIntro": {
+    "message": "Convierte cualquier tabla de una página web en una hoja de cálculo en tres pasos."
+  },
+  "welcomeStep1": {
+    "message": "Abre una página que tenga una tabla (precios, horarios, estadísticas, reportes…)."
+  },
+  "welcomeStep2": {
+    "message": "Haz clic en el ícono de TableKit en la barra. Consejo: fíjalo desde el menú de la pieza de rompecabezas para tenerlo siempre a la vista."
+  },
+  "welcomeStep3": {
+    "message": "Elige Copiar para pegar en Excel o Google Sheets, o descarga un CSV."
+  },
+  "welcomeTry": {
+    "message": "Pruébalo con esta tabla de ejemplo:"
+  },
+  "welcomeFreeTitle": {
+    "message": "Gratis, para siempre"
+  },
+  "welcomeFreeBody": {
+    "message": "Copiar y exportar a CSV sin límite de filas, en inglés y español. Sin cuenta y sin rastreo."
+  },
+  "welcomeProTitle": {
+    "message": "Pro, un solo pago"
+  },
+  "welcomeProBody": {
+    "message": "Archivos de Excel con números y fechas reales, Markdown y JSON, selector de columnas, todas las tablas en un libro y cuadrículas de apps web."
+  },
+  "welcomePrivacy": {
+    "message": "TableKit lee una página solo cuando haces clic en su ícono. Las tablas se procesan en tu navegador y nunca se suben. La única petición de red es la revisión de la licencia con Gumroad para usuarios Pro."
+  },
+  "sampleCaption": {
+    "message": "Ejemplo: ventas del mes"
+  },
+  "sampleProduct": {
+    "message": "Producto"
+  },
+  "sampleUnits": {
+    "message": "Unidades"
+  },
+  "sampleRevenue": {
+    "message": "Ingresos"
+  },
+  "sampleGrowth": {
+    "message": "Crecimiento"
+  },
+  "sampleDate": {
+    "message": "Fecha"
+  }
+}

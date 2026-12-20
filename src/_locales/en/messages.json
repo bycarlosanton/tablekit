@@ -1,0 +1,221 @@
+{
+  "extName": {
+    "message": "TableKit – Export Tables to Excel, CSV & Markdown"
+  },
+  "extShortName": {
+    "message": "TableKit"
+  },
+  "extDescription": {
+    "message": "Copy any web table or export it to CSV. Pro: clean Excel files with real numbers, Markdown, JSON and column picker."
+  },
+  "actionTitle": {
+    "message": "Export tables on this page"
+  },
+  "getPro": {
+    "message": "Get Pro"
+  },
+  "scanning": {
+    "message": "Looking for tables on this page…"
+  },
+  "numberFormat": {
+    "message": "Numbers"
+  },
+  "numberFormatAuto": {
+    "message": "Auto"
+  },
+  "csvDelimiter": {
+    "message": "CSV separator"
+  },
+  "exportAllXlsx": {
+    "message": "All tables → Excel"
+  },
+  "upsellTitle": {
+    "message": "Unlock TableKit Pro"
+  },
+  "proFeatureXlsx": {
+    "message": "Excel (.xlsx) with real numbers, %, money and dates — \"1.234,56\" and \"1,234.56\" both work"
+  },
+  "proFeatureFormats": {
+    "message": "Markdown and JSON export"
+  },
+  "proFeatureColumns": {
+    "message": "Pick, reorder and rename columns"
+  },
+  "proFeatureAll": {
+    "message": "Every table on the page into one workbook"
+  },
+  "proFeatureGrids": {
+    "message": "Tables built without <table> (web-app grids)"
+  },
+  "upsellPrice": {
+    "message": "One payment of $1. No subscription. Lifetime updates."
+  },
+  "buyPro": {
+    "message": "Buy Pro"
+  },
+  "notNow": {
+    "message": "Not now"
+  },
+  "licenseTitle": {
+    "message": "Pro license"
+  },
+  "licensePlaceholder": {
+    "message": "Paste your license key"
+  },
+  "activate": {
+    "message": "Activate"
+  },
+  "removeLicense": {
+    "message": "Remove license from this browser"
+  },
+  "help": {
+    "message": "Help"
+  },
+  "privacyNote": {
+    "message": "Your tables never leave your browser."
+  },
+  "headerRow": {
+    "message": "Header row"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "columns": {
+    "message": "Columns"
+  },
+  "columnsHint": {
+    "message": "Untick to drop a column, type to rename it, use the arrows to reorder."
+  },
+  "includeColumn": {
+    "message": "Include column $1"
+  },
+  "columnN": {
+    "message": "Column $1"
+  },
+  "renameColumn": {
+    "message": "New name for column $1"
+  },
+  "moveUp": {
+    "message": "Move left"
+  },
+  "moveDown": {
+    "message": "Move right"
+  },
+  "tableSize": {
+    "message": "$1 rows × $2 columns"
+  },
+  "divGrid": {
+    "message": "web-app grid (Pro)"
+  },
+  "truncated": {
+    "message": "first 100,000 rows"
+  },
+  "tableN": {
+    "message": "Table $1"
+  },
+  "licenseGrace": {
+    "message": "Pro is on. We couldn't reach Gumroad to recheck your license; it keeps working offline for $1 more days."
+  },
+  "licenseActive": {
+    "message": "Pro is active (key ending in $1). Thank you!"
+  },
+  "licenseRevoked": {
+    "message": "This license was refunded or disputed, so Pro is off. Contact support if this is a mistake."
+  },
+  "licenseOfflineExpired": {
+    "message": "Pro is paused: we haven't been able to check your license for over 3 weeks. Connect to the internet and open TableKit again."
+  },
+  "licenseNone": {
+    "message": "Free version. Pro is a one-time $1 payment."
+  },
+  "salesNotOpen": {
+    "message": "Pro sales open soon. Everything free keeps working."
+  },
+  "licenseNotFound": {
+    "message": "That key doesn't match a TableKit Pro purchase. Check for missing characters and try again."
+  },
+  "licenseRefunded": {
+    "message": "That purchase was refunded or disputed, so it can't unlock Pro."
+  },
+  "licenseOffline": {
+    "message": "Couldn't reach Gumroad. Check your connection and try again."
+  },
+  "licenseEmpty": {
+    "message": "Paste the license key from your Gumroad receipt first."
+  },
+  "copied": {
+    "message": "Copied. Paste it into Excel or Google Sheets."
+  },
+  "copyFailed": {
+    "message": "Couldn't copy. Try the CSV button instead."
+  },
+  "cannotRead": {
+    "message": "Chrome doesn't let extensions read this page (browser settings, the Chrome Web Store and PDF viewers are protected). Open a regular web page and try again."
+  },
+  "noTables": {
+    "message": "No tables found. If the table loads as you scroll, scroll to it and click the TableKit icon again."
+  },
+  "oneTableFound": {
+    "message": "1 table found."
+  },
+  "tablesFound": {
+    "message": "$1 tables found."
+  },
+  "checking": {
+    "message": "Checking your license…"
+  },
+  "proUnlocked": {
+    "message": "Pro unlocked!"
+  },
+  "welcomeTitle": {
+    "message": "TableKit is ready"
+  },
+  "welcomeIntro": {
+    "message": "Turn any table on a web page into a spreadsheet in three steps."
+  },
+  "welcomeStep1": {
+    "message": "Open a page that has a table (prices, schedules, stats, reports…)."
+  },
+  "welcomeStep2": {
+    "message": "Click the TableKit icon in the toolbar. Tip: pin it from the puzzle-piece menu so it's always visible."
+  },
+  "welcomeStep3": {
+    "message": "Choose Copy to paste into Excel or Google Sheets, or download a CSV."
+  },
+  "welcomeTry": {
+    "message": "Try it on this sample table:"
+  },
+  "welcomeFreeTitle": {
+    "message": "Free, forever"
+  },
+  "welcomeFreeBody": {
+    "message": "Copy and CSV export with no row limit, in English and Spanish. No account, no tracking."
+  },
+  "welcomeProTitle": {
+    "message": "Pro, one payment"
+  },
+  "welcomeProBody": {
+    "message": "Excel files with real numbers and dates, Markdown and JSON, column picker, all tables in one workbook and web-app grids."
+  },
+  "welcomePrivacy": {
+    "message": "TableKit reads a page only when you click its icon. Tables are processed in your browser and never uploaded. The only network request is the license check with Gumroad for Pro users."
+  },
+  "sampleCaption": {
+    "message": "Sample: monthly sales"
+  },
+  "sampleProduct": {
+    "message": "Product"
+  },
+  "sampleUnits": {
+    "message": "Units"
+  },
+  "sampleRevenue": {
+    "message": "Revenue"
+  },
+  "sampleGrowth": {
+    "message": "Growth"
+  },
+  "sampleDate": {
+    "message": "Date"
+  }
+}

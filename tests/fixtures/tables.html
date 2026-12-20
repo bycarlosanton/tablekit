@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es-ES">
+<head><meta charset="utf-8"><title>Fixture</title></head>
+<body>
+  <h2>Ventas por región</h2>
+  <table id="simple">
+    <thead><tr><th>Región</th><th>Total</th><th>Cambio</th></tr></thead>
+    <tbody>
+      <tr><td>Norte</td><td>1.234,50 €</td><td>12,5 %</td></tr>
+      <tr><td>Sur</td><td>980,00 €</td><td>-3 %</td></tr>
+    </tbody>
+  </table>
+
+  <table id="spans">
+    <caption>Merged cells</caption>
+    <tr><th colspan="2">Name</th><th rowspan="2">Score</th></tr>
+    <tr><th>First</th><th>Last</th></tr>
+    <tr><td>Ada</td><td>Lovelace</td><td>99</td></tr>
+  </table>
+
+  <table role="presentation"><tr><td>layout</td><td>table</td></tr><tr><td>x</td><td>y</td></tr></table>
+  <table style="display:none"><tr><td>hidden</td><td>table</td></tr><tr><td>x</td><td>y</td></tr></table>
+
+  <div role="grid" aria-label="App grid">
+    <div role="row"><div role="columnheader">Ticker</div><div role="columnheader">Qty</div></div>
+    <div role="row"><div role="gridcell">AAA</div><div role="gridcell">10</div></div>
+    <div role="row"><div role="gridcell">BBB</div><div role="gridcell">20</div></div>
+  </div>
+</body>
+</html>

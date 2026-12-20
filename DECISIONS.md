@@ -1,0 +1,40 @@
+# DECISIONS
+
+## 2026-12-20 — Nicho: exportador de tablas web
+Por qué: mayor puntuación (32/35) de 10 candidatos. Demanda probada (Table Capture ~200 mil usuarios), disposición a pagar probada (suscripción de $12/año), quejas explícitas sobre el muro de pago y la suscripción, 100% del lado del cliente con solo `activeTab` + `scripting`, bajo riesgo de rechazo y una ventaja clara en español (números con formato latino). Detalle en nicho.md.
+
+## 2026-12-20 — Precio: $9 USD pago único
+Por qué: más barato que un año de la competencia ($12/año) y dentro del rango pedido ($5–$15).
+
+## 2026-12-20 — Sin permiso `downloads`
+Por qué: las descargas se generan con un enlace Blob desde el popup; así la ficha no muestra el aviso "administrar tus descargas" y hay un permiso menos que justificar.
+
+## 2026-12-20 — Nombre de trabajo: TableKit
+Por qué: corto, dice lo que hace en inglés y se entiende en español. En la Chrome Web Store no apareció otra extensión con ese nombre al buscar "TableKit chrome extension". Se revisa otra vez en la Fase 5 antes de subir la ficha.
+
+## 2026-12-20 — JavaScript puro, sin dependencias en la extensión
+Por qué: nada que actualizar ni auditar, carga rápida y cero riesgo de código remoto. El .xlsx y el .zip los genera código propio (src/lib/xlsx.js y src/lib/zip.js, formato ZIP sin compresión). Playwright es solo para pruebas en CI y no viaja dentro de la extensión.
+
+## 2026-12-20 — Licencias: 7 días + 14 de gracia = Pro hasta 21 días sin conexión
+Por qué: el plan pide revalidar cada 7 días y dar 14 de gracia. Se cuenta desde la última verificación exitosa: del día 7 al 21 se intenta revalidar (máximo una vez por hora) sin quitar Pro; después del día 21 sin poder verificar, Pro se pausa hasta que vuelva la conexión. Reembolso, contracargo o disputa no ganada apagan Pro en la siguiente revalidación. Solo se guarda la clave y fechas, nunca el correo del comprador.
+
+## 2026-12-20 — La revalidación corre al abrir el popup o al iniciar Chrome
+Por qué: evita el permiso `alarms` y no despierta al service worker sin necesidad.
+
+## 2026-12-20 — Tablas hechas con `div` (role="grid") son Pro
+Por qué: son las más difíciles y las que más piden usuarios de apps web; lo gratis cubre todas las tablas `<table>` sin límite de filas.
+
+## 2026-12-20 — CSV con BOM y separador automático
+Por qué: sin BOM, Excel rompe acentos. En configuraciones con coma decimal (español de España, etc.) Excel espera `;`, así que el separador se elige según el formato de números; el usuario lo puede cambiar.
+
+## 2026-12-20 — Celdas que empiezan con = + - @ se protegen en CSV
+Por qué: evita inyección de fórmulas al abrir el CSV en una hoja de cálculo; los números negativos no se tocan.
+
+## 2026-12-20 — Licencia MIT del código
+Por qué: el repositorio es público por requisito (GitHub Actions y Pages gratis). Se acepta que alguien técnico pueda saltarse la verificación; la venta está en la comodidad, las actualizaciones y el soporte.
+
+## 2026-12-20 — Repositorio creado privado; falta hacerlo público
+Por qué: la herramienta de esta sesión solo permite crear repositorios privados. Carlos lo cambia a público en Settings → General → Danger Zone → Change visibility. Hasta entonces Actions consume minutos gratis del plan privado y GitHub Pages no se puede activar (requiere repositorio público en cuentas gratis).
+
+## 2026-12-20 — Producto de Gumroad, enlace de compra y correo de soporte quedan como marcadores
+Por qué: dependen de cuentas de Carlos. Se cambian en src/config.js; mientras tengan "REPLACE_", la extensión dice que la venta de Pro abre pronto y todo lo gratis funciona.

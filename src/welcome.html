@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TableKit</title>
+    <link rel="stylesheet" href="welcome.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="icons/icon-128.png" alt="" width="64" height="64" />
+        <h1 data-i18n="welcomeTitle"></h1>
+        <p class="lead" data-i18n="welcomeIntro"></p>
+      </header>
+
+      <ol class="steps">
+        <li data-i18n="welcomeStep1"></li>
+        <li data-i18n="welcomeStep2"></li>
+        <li data-i18n="welcomeStep3"></li>
+      </ol>
+
+      <section>
+        <p data-i18n="welcomeTry"></p>
+        <table id="sample">
+          <caption data-i18n="sampleCaption"></caption>
+          <thead>
+            <tr>
+              <th data-i18n="sampleProduct"></th>
+              <th data-i18n="sampleUnits"></th>
+              <th data-i18n="sampleRevenue"></th>
+              <th data-i18n="sampleGrowth"></th>
+              <th data-i18n="sampleDate"></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="plans">
+        <div class="plan">
+          <h2 data-i18n="welcomeFreeTitle"></h2>
+          <p data-i18n="welcomeFreeBody"></p>
+        </div>
+        <div class="plan pro">
+          <h2 data-i18n="welcomeProTitle"></h2>
+          <p data-i18n="welcomeProBody"></p>
+        </div>
+      </section>
+
+      <p class="privacy" data-i18n="welcomePrivacy"></p>
+    </main>
+    <script type="module" src="welcome.js"></script>
+  </body>
+</html>
