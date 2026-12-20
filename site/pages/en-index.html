@@ -1,0 +1,70 @@
+<!--{"title":"TableKit – Export web tables to Excel, CSV & Markdown","description":"Chrome extension that copies any web table or exports it to CSV for free. Pro: clean Excel files with real numbers, Markdown, JSON and a column picker.","path":"/","lang":"en","alt":"/es/"}-->
+<div class="hero">
+  <div>
+    <h1>Any web table, straight into your spreadsheet.</h1>
+    <p class="lead">TableKit finds the tables on the page you're reading and copies them to Excel or Google Sheets, or saves them as CSV. Numbers stay numbers, accents stay intact, and nothing is uploaded.</p>
+    {{BUTTONS}}
+    <p class="note">Free forever for copy and CSV. Pro is a single payment of {{PRICE}}.</p>
+  </div>
+  <figure>
+    <img src="{{BASE}}/assets/shot-en-popup.png" width="1280" height="800" alt="TableKit popup listing two tables found on a web page, with Copy and CSV buttons">
+  </figure>
+</div>
+
+<section>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Open a page with a table.</strong><br>Prices, schedules, sports stats, reports, Wikipedia lists…</li>
+    <li><strong>Click the TableKit icon.</strong><br>It lists every table with a preview, its name and its size.</li>
+    <li><strong>Copy or export.</strong><br>Paste into Excel or Google Sheets, or download CSV. Pro adds Excel, Markdown and JSON.</li>
+  </ol>
+</section>
+
+<section id="pricing">
+  <h2>Free vs. Pro</h2>
+  <table class="compare">
+    <thead><tr><th>Feature</th><th>Free</th><th>Pro ({{PRICE}} once)</th></tr></thead>
+    <tbody>
+      <tr><td>Find every <code>&lt;table&gt;</code> on a page, with preview</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Copy to clipboard for Excel / Google Sheets</td><td>✓</td><td>✓</td></tr>
+      <tr><td>CSV export, no row limit, correct accents</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Merged cells (rowspan / colspan) filled in</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Excel (.xlsx) with real numbers, %, money and dates</td><td>—</td><td>✓</td></tr>
+      <tr><td>Reads both 1,234.56 and 1.234,56</td><td>—</td><td>✓</td></tr>
+      <tr><td>Markdown and JSON export</td><td>—</td><td>✓</td></tr>
+      <tr><td>Pick, reorder and rename columns</td><td>—</td><td>✓</td></tr>
+      <tr><td>All tables on the page into one workbook</td><td>—</td><td>✓</td></tr>
+      <tr><td>Web-app grids built without <code>&lt;table&gt;</code></td><td>—</td><td>✓</td></tr>
+    </tbody>
+  </table>
+  <p class="note">No subscription. Pay once, keep the updates. 14-day refund, no questions asked.</p>
+</section>
+
+<section>
+  <h2>See it in action</h2>
+  <div class="shots">
+    <figure><img class="shot" src="{{BASE}}/assets/shot-en-columns.png" width="1280" height="800" alt="Column picker with columns ticked, renamed and reordered" loading="lazy"><figcaption>Pro: choose, rename and reorder columns before exporting.</figcaption></figure>
+    <figure><img class="shot" src="{{BASE}}/assets/shot-excel.png" width="1280" height="800" alt="Exported workbook in a spreadsheet with numbers aligned right" loading="lazy"><figcaption>Pro: the Excel file keeps numbers, percentages and dates as real values.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Guides</h2>
+  <div class="cards">
+    <div class="card"><h3><a href="{{BASE}}/guides/export-html-table-to-excel/">Export an HTML table to Excel: 5 ways compared</a></h3><p>Copy-paste, Power Query, Google Sheets, DevTools and extensions, with what breaks in each.</p></div>
+    <div class="card"><h3><a href="{{BASE}}/guides/fix-numbers-stored-as-text/">Fix numbers Excel reads as text</a></h3><p>Why "1.234,56" and "1,234.56" turn into text, and four ways to convert them.</p></div>
+    <div class="card"><h3><a href="{{BASE}}/guides/web-table-to-markdown/">Turn a web table into Markdown</a></h3><p>For READMEs, docs, notes and AI prompts, without fixing pipes by hand.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Frequently asked questions</h2>
+  <details><summary>Does TableKit upload my data anywhere?</summary><p>No. Tables are read and converted inside your browser. TableKit has no server and no analytics. The only network request is the license check with Gumroad, and only after you enter a Pro key.</p></details>
+  <details><summary>Why does it need permission to "read and change data" on the page?</summary><p>Chrome shows that for the <code>activeTab</code> and <code>scripting</code> permissions. TableKit only reads the tab you click it on, only when you click, and never changes the page.</p></details>
+  <details><summary>It says "No tables found", but I can see one.</summary><p>Some sites load tables as you scroll or build them without the <code>&lt;table&gt;</code> element. Scroll until the table is visible and click the icon again. Grids made of <code>div</code> elements (common in web apps) are supported in Pro.</p></details>
+  <details><summary>My CSV opens in one column in Excel.</summary><p>Excel uses your system's list separator. TableKit picks <code>;</code> when your number format uses a decimal comma, and <code>,</code> otherwise. You can change it in the popup ("CSV separator").</p></details>
+  <details><summary>How do I activate Pro?</summary><p>Buy Pro on Gumroad, copy the license key from the receipt, open TableKit, click "Pro license", paste the key and click Activate. It works on every Chrome where you're signed in with the same Google account.</p></details>
+  <details><summary>Does Pro work offline?</summary><p>Yes. TableKit checks the license about once a week. If it can't reach Gumroad, Pro keeps working for 14 more days.</p></details>
+  <details><summary>Can I get a refund?</summary><p>Yes, within 14 days, no questions asked. See the <a href="{{BASE}}/refunds/">refund policy</a>.</p></details>
+  <details><summary>Which browsers are supported?</summary><p>Chrome 116 or newer. It usually works in Edge, Brave and other Chromium browsers too, but they aren't tested for every release.</p></details>
+</section>

@@ -1,0 +1,70 @@
+<!--{"title":"TableKit – Exporta tablas web a Excel, CSV y Markdown","description":"Extensión de Chrome que copia cualquier tabla web o la exporta a CSV gratis. Pro: Excel con números reales, Markdown, JSON y selector de columnas.","path":"/es/","lang":"es","alt":"/"}-->
+<div class="hero">
+  <div>
+    <h1>Cualquier tabla web, directo a tu hoja de cálculo.</h1>
+    <p class="lead">TableKit encuentra las tablas de la página que estás viendo y las copia a Excel o Google Sheets, o las guarda en CSV. Los números siguen siendo números, los acentos no se rompen y nada se sube a internet.</p>
+    {{BUTTONS}}
+    <p class="note">Copiar y CSV son gratis para siempre. Pro es un solo pago de {{PRICE}} USD.</p>
+  </div>
+  <figure>
+    <img src="{{BASE}}/assets/shot-es-popup.png" width="1280" height="800" alt="Ventana de TableKit con las tablas encontradas en una página y los botones Copiar y CSV">
+  </figure>
+</div>
+
+<section>
+  <h2>Cómo funciona</h2>
+  <ol class="steps">
+    <li><strong>Abre una página con una tabla.</strong><br>Precios, horarios, estadísticas, reportes, listas de Wikipedia…</li>
+    <li><strong>Haz clic en el ícono de TableKit.</strong><br>Verás cada tabla con su vista previa, nombre y tamaño.</li>
+    <li><strong>Copia o exporta.</strong><br>Pega en Excel o Google Sheets, o descarga CSV. Pro agrega Excel, Markdown y JSON.</li>
+  </ol>
+</section>
+
+<section id="precio">
+  <h2>Gratis vs. Pro</h2>
+  <table class="compare">
+    <thead><tr><th>Función</th><th>Gratis</th><th>Pro ({{PRICE}} una vez)</th></tr></thead>
+    <tbody>
+      <tr><td>Encuentra cada <code>&lt;table&gt;</code> de la página, con vista previa</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Copiar al portapapeles para Excel / Google Sheets</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Exportar a CSV sin límite de filas y con acentos correctos</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Celdas combinadas (rowspan / colspan) rellenadas</td><td>✓</td><td>✓</td></tr>
+      <tr><td>Excel (.xlsx) con números, %, dinero y fechas reales</td><td>—</td><td>✓</td></tr>
+      <tr><td>Entiende 1,234.56 y 1.234,56</td><td>—</td><td>✓</td></tr>
+      <tr><td>Exportar a Markdown y JSON</td><td>—</td><td>✓</td></tr>
+      <tr><td>Elegir, reordenar y renombrar columnas</td><td>—</td><td>✓</td></tr>
+      <tr><td>Todas las tablas de la página en un solo libro</td><td>—</td><td>✓</td></tr>
+      <tr><td>Cuadrículas de apps web hechas sin <code>&lt;table&gt;</code></td><td>—</td><td>✓</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Sin suscripción. Pagas una vez y recibes las actualizaciones. Reembolso en 14 días sin preguntas.</p>
+</section>
+
+<section>
+  <h2>Así se ve</h2>
+  <div class="shots">
+    <figure><img class="shot" src="{{BASE}}/assets/shot-en-columns.png" width="1280" height="800" alt="Selector de columnas con columnas marcadas, renombradas y reordenadas" loading="lazy"><figcaption>Pro: elige, renombra y reordena columnas antes de exportar (interfaz en inglés).</figcaption></figure>
+    <figure><img class="shot" src="{{BASE}}/assets/shot-excel.png" width="1280" height="800" alt="Libro exportado en una hoja de cálculo con los números alineados a la derecha" loading="lazy"><figcaption>Pro: el Excel conserva números, porcentajes y fechas como valores reales.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Guías</h2>
+  <div class="cards">
+    <div class="card"><h3><a href="{{BASE}}/es/guias/exportar-tabla-html-a-excel/">Exportar una tabla HTML a Excel: 5 formas comparadas</a></h3><p>Copiar y pegar, Power Query, Google Sheets, DevTools y extensiones, y qué falla en cada una.</p></div>
+    <div class="card"><h3><a href="{{BASE}}/es/guias/numeros-como-texto-en-excel/">Arreglar números que Excel lee como texto</a></h3><p>Por qué "1.234,56" y "1,234.56" se quedan como texto, y cuatro formas de convertirlos.</p></div>
+    <div class="card"><h3><a href="{{BASE}}/es/guias/tabla-web-a-markdown/">Convertir una tabla web a Markdown</a></h3><p>Para README, documentación, notas y prompts de IA, sin arreglar barras a mano.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿TableKit sube mis datos a algún lado?</summary><p>No. Las tablas se leen y se convierten dentro de tu navegador. TableKit no tiene servidor ni analítica. La única petición de red es la revisión de la licencia con Gumroad, y solo después de que ingresas una clave Pro.</p></details>
+  <details><summary>¿Por qué pide permiso para "leer y cambiar datos" de la página?</summary><p>Chrome muestra ese aviso por los permisos <code>activeTab</code> y <code>scripting</code>. TableKit solo lee la pestaña donde le das clic, solo en ese momento, y nunca cambia la página.</p></details>
+  <details><summary>Dice "No encontramos tablas", pero sí veo una.</summary><p>Algunos sitios cargan las tablas al hacer scroll o las construyen sin el elemento <code>&lt;table&gt;</code>. Baja hasta que la tabla se vea y vuelve a hacer clic en el ícono. Las cuadrículas hechas con <code>div</code> (comunes en apps web) funcionan en Pro.</p></details>
+  <details><summary>Mi CSV se abre en una sola columna en Excel.</summary><p>Excel usa el separador de listas de tu sistema. TableKit usa <code>;</code> cuando tu formato de números lleva coma decimal y <code>,</code> en los demás casos. Puedes cambiarlo en la ventana ("Separador CSV").</p></details>
+  <details><summary>¿Cómo activo Pro?</summary><p>Compra Pro en Gumroad, copia la clave de licencia del recibo, abre TableKit, haz clic en "Licencia Pro", pega la clave y haz clic en Activar. Funciona en todos tus Chrome donde uses la misma cuenta de Google.</p></details>
+  <details><summary>¿Pro funciona sin internet?</summary><p>Sí. TableKit revisa la licencia más o menos una vez por semana. Si no puede contactar a Gumroad, Pro sigue funcionando 14 días más.</p></details>
+  <details><summary>¿Puedo pedir reembolso?</summary><p>Sí, dentro de 14 días y sin preguntas. Consulta la <a href="{{BASE}}/es/reembolsos/">política de reembolsos</a>.</p></details>
+  <details><summary>¿En qué navegadores funciona?</summary><p>Chrome 116 o más reciente. Normalmente también funciona en Edge, Brave y otros navegadores basados en Chromium, pero no se prueban en cada versión.</p></details>
+</section>

@@ -1,0 +1,35 @@
+<!--{"title":"Fix numbers Excel reads as text (1.234,56 vs 1,234.56)","description":"Why numbers copied from the web turn into text in Excel, and four ways to convert them: NUMBERVALUE, Text to Columns, separators and import settings.","path":"/guides/fix-numbers-stored-as-text/","lang":"en","alt":"/es/guias/numeros-como-texto-en-excel/"}-->
+<article>
+  <h1>Fix numbers Excel reads as text (1.234,56 vs 1,234.56)</h1>
+  <p class="meta">Updated December 2026 · 5 min read</p>
+  <p>You paste a table, the numbers sit on the left side of the cells, a small green triangle appears and <code>SUM</code> returns 0. Excel is treating them as text. The usual cause is a mismatch between how the web page writes numbers and how your Excel expects them.</p>
+
+  <h2>Why it happens</h2>
+  <p>Countries write the same number differently. <code>1,234.56</code> is common in the US, Mexico and the UK; <code>1.234,56</code> in Spain, Argentina, Germany and most of Europe; <code>1 234,56</code> in France. Excel uses your system's separators. If a page uses the other style, Excel can't parse it and keeps the text. Worse, a value like <code>1.234</code> may be silently read as 1.234 (one point two three four) instead of one thousand two hundred thirty-four.</p>
+  <p>Currency symbols (<code>$</code>, <code>€</code>, <code>MXN</code>), non-breaking spaces and the percent sign written with a space (<code>12,5 %</code>) also stop the conversion.</p>
+
+  <h2>Fix 1: NUMBERVALUE (Excel 2013 and later)</h2>
+  <p>NUMBERVALUE converts text using the separators you tell it, regardless of your system settings. If <code>A2</code> holds <code>1.234,56</code>:</p>
+  <pre><code>=NUMBERVALUE(A2, ",", ".")</code></pre>
+  <p>The second argument is the decimal separator and the third is the thousands separator. A trailing percent sign is understood: <code>12,5%</code> becomes 0.125. Remove currency symbols first:</p>
+  <pre><code>=NUMBERVALUE(SUBSTITUTE(SUBSTITUTE(A2, "€", ""), " ", ""), ",", ".")</code></pre>
+  <p>In Spanish Excel the function is called <code>VALOR.NUMERO</code> and arguments are separated with <code>;</code>. Fill the formula down, then <strong>Copy → Paste Values</strong> over the original column.</p>
+
+  <h2>Fix 2: Text to Columns with custom separators</h2>
+  <ol>
+    <li>Select the column.</li>
+    <li><strong>Data → Text to Columns → Delimited → Next → Next</strong>.</li>
+    <li>Click <strong>Advanced…</strong> and set the <strong>Decimal separator</strong> and <strong>Thousands separator</strong> that the web page used.</li>
+    <li>Click <strong>OK</strong>, then <strong>Finish</strong>.</li>
+  </ol>
+  <p>This converts the column in place without helper formulas. It's the fastest fix for one or two columns.</p>
+
+  <h2>Fix 3: Import the CSV with the right locale</h2>
+  <p>If you have a CSV file, don't double-click it. Use <strong>Data → From Text/CSV</strong>, choose the file, and set <strong>File Origin</strong> to <em>65001: Unicode (UTF-8)</em> so accents survive. Then click <strong>Transform Data</strong>, select the number columns and use <strong>Change Type → Using Locale…</strong> to pick the locale the numbers were written in (for example <em>Spanish (Spain)</em> for <code>1.234,56</code>).</p>
+
+  <h2>Fix 4: Change Excel's separators temporarily</h2>
+  <p><strong>File → Options → Advanced</strong>, untick <strong>Use system separators</strong>, set the decimal and thousands separators to match the page, and paste again. Switch it back afterwards, because the setting affects every workbook.</p>
+
+  <h2>Avoid the problem</h2>
+  <p>The cleanest fix is to never put text into number cells. <a href="{{BASE}}/">TableKit Pro</a> reads each column, works out whether it uses <code>1,234.56</code> or <code>1.234,56</code>, strips currency symbols and writes real numbers, percentages and dates to the .xlsx file. Columns with leading zeros, like ZIP codes or IDs (<code>00123</code>), stay as text on purpose.</p>
+</article>

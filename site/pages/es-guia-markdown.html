@@ -1,0 +1,39 @@
+<!--{"title":"Convertir una tabla web a Markdown","description":"La sintaxis de tablas en Markdown, los caracteres que la rompen (barras, saltos de línea, celdas combinadas) y formas rápidas de convertir una tabla web.","path":"/es/guias/tabla-web-a-markdown/","lang":"es","alt":"/guides/web-table-to-markdown/"}-->
+<article>
+  <h1>Convertir una tabla web a Markdown</h1>
+  <p class="meta">Actualizado en diciembre de 2026 · 4 min de lectura</p>
+  <p>Las tablas en Markdown están en todos lados: README de GitHub, sitios de documentación, notas de Notion y Obsidian, y prompts que pegas en asistentes de IA, que entienden mucho mejor una tabla Markdown limpia que un revoltijo de celdas copiadas. Aquí va la sintaxis, lo que la rompe y cómo convertir una tabla de una página web.</p>
+
+  <h2>La sintaxis</h2>
+  <pre><code>| Producto    | Precio   | Cambio |
+| ---         | ---:     | ---:   |
+| Cuaderno A5 | 4.99     | 12.4%  |
+| Plumas gel  | 3.89     | -3.1%  |</code></pre>
+  <ul>
+    <li>La segunda fila es obligatoria: separa el encabezado del cuerpo.</li>
+    <li><code>---:</code> alinea la columna a la derecha y <code>:---:</code> la centra. Alinea los números a la derecha para compararlos fácil.</li>
+    <li>Los espacios para alinear son opcionales; el visor los ignora.</li>
+  </ul>
+
+  <h2>Lo que rompe una tabla Markdown</h2>
+  <ul>
+    <li><strong>Barras verticales dentro de una celda.</strong> Un <code>|</code> abre una columna nueva. Escríbelo como <code>\|</code>.</li>
+    <li><strong>Saltos de línea dentro de una celda.</strong> Una línea nueva termina la fila. Cámbialo por un espacio o por <code>&lt;br&gt;</code> (GitHub lo muestra).</li>
+    <li><strong>Celdas combinadas.</strong> Markdown no tiene <code>rowspan</code> ni <code>colspan</code>. Repite el valor en cada celda o deja vacías las celdas extra; si no, las filas quedan de distinto tamaño y las columnas se recorren.</li>
+    <li><strong>Celdas faltantes.</strong> Cada fila debe tener el mismo número de barras que el encabezado.</li>
+  </ul>
+
+  <h2>Opción 1: Pasar por una hoja de cálculo</h2>
+  <p>Pega la tabla en Google Sheets o Excel, límpiala ahí, copia el rango y pégalo en un convertidor como las herramientas de código abierto "Table to Markdown", o usa una fórmula que una las columnas con <code>" | "</code>. Funciona, pero en cada vuelta puedes perder caracteres.</p>
+
+  <h2>Opción 2: Un script pequeño</h2>
+  <p>En la consola del navegador (<kbd>F12</kbd> → Console), esto copia la primera tabla como Markdown, escapando las barras y quitando saltos de línea:</p>
+  <pre><code>copy((rows =&gt; [rows[0], rows[0].map(() =&gt; '---'), ...rows.slice(1)].map(r =&gt; '| ' + r.join(' | ') + ' |').join('\n'))([...document.querySelector('table').rows].map(r =&gt; [...r.cells].map(c =&gt; c.innerText.trim().replace(/\|/g, '\\|').replace(/\n+/g, ' ')))))</code></pre>
+  <p>No maneja celdas combinadas, así que revisa las filas con <code>rowspan</code> o <code>colspan</code>.</p>
+
+  <h2>Opción 3: Una extensión</h2>
+  <p><a href="{{BASE}}/es/">TableKit Pro</a> exporta cualquier tabla de la página a un archivo <code>.md</code>. Rellena las celdas combinadas para que todas las filas tengan las mismas columnas, escapa las barras, convierte los saltos de línea en <code>&lt;br&gt;</code> y te deja quitar o renombrar columnas antes, muy útil cuando solo quieres tres columnas en un prompt.</p>
+
+  <h2>Consejo para prompts de IA</h2>
+  <p>Deja solo las columnas que la pregunta necesita y ponle a la tabla un título de una línea arriba. Menos columnas significa menos tokens y menos oportunidades de que el modelo confunda valores. Di cuáles son las unidades ("precios en USD, crecimiento en %") justo arriba de la tabla.</p>
+</article>

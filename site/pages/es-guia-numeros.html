@@ -1,0 +1,35 @@
+<!--{"title":"Arreglar números que Excel lee como texto (1.234,56 vs 1,234.56)","description":"Por qué los números copiados de la web quedan como texto en Excel y cuatro formas de convertirlos: VALOR.NUMERO, Texto en columnas, separadores e importación.","path":"/es/guias/numeros-como-texto-en-excel/","lang":"es","alt":"/guides/fix-numbers-stored-as-text/"}-->
+<article>
+  <h1>Arreglar números que Excel lee como texto (1.234,56 vs 1,234.56)</h1>
+  <p class="meta">Actualizado en diciembre de 2026 · 5 min de lectura</p>
+  <p>Pegas una tabla, los números se quedan pegados a la izquierda de la celda, aparece un triangulito verde y <code>SUMA</code> da 0. Excel los está tratando como texto. Casi siempre es porque la página escribe los números de una forma y tu Excel espera otra.</p>
+
+  <h2>Por qué pasa</h2>
+  <p>Cada país escribe el mismo número distinto. <code>1,234.56</code> es lo común en México, Estados Unidos y Reino Unido; <code>1.234,56</code> en España, Argentina, Colombia, Alemania y casi toda Europa; <code>1 234,56</code> en Francia. Excel usa los separadores de tu sistema. Si la página usa el otro estilo, Excel no puede interpretarlo y lo deja como texto. Peor aún, un valor como <code>1.234</code> puede leerse sin aviso como 1.234 (uno coma dos tres cuatro) en lugar de mil doscientos treinta y cuatro.</p>
+  <p>Los símbolos de moneda (<code>$</code>, <code>€</code>, <code>MXN</code>), los espacios de no separación y el signo de porcentaje con espacio (<code>12,5 %</code>) también impiden la conversión.</p>
+
+  <h2>Arreglo 1: VALOR.NUMERO (Excel 2013 en adelante)</h2>
+  <p>VALOR.NUMERO convierte texto con los separadores que tú le indicas, sin importar la configuración de tu sistema. Si <code>A2</code> tiene <code>1.234,56</code>:</p>
+  <pre><code>=VALOR.NUMERO(A2; ","; ".")</code></pre>
+  <p>El segundo argumento es el separador decimal y el tercero el de miles. Entiende el porcentaje al final: <code>12,5%</code> se convierte en 0,125. Quita primero los símbolos de moneda:</p>
+  <pre><code>=VALOR.NUMERO(SUSTITUIR(SUSTITUIR(A2; "€"; ""); " "; ""); ","; ".")</code></pre>
+  <p>Si tu Excel está en inglés, la función se llama <code>NUMBERVALUE</code> y los argumentos se separan con <code>,</code>. Arrastra la fórmula hacia abajo y luego <strong>Copiar → Pegar valores</strong> sobre la columna original.</p>
+
+  <h2>Arreglo 2: Texto en columnas con separadores propios</h2>
+  <ol>
+    <li>Selecciona la columna.</li>
+    <li><strong>Datos → Texto en columnas → Delimitados → Siguiente → Siguiente</strong>.</li>
+    <li>Haz clic en <strong>Avanzadas…</strong> y elige el <strong>Separador decimal</strong> y el <strong>Separador de miles</strong> que usaba la página.</li>
+    <li>Haz clic en <strong>Aceptar</strong> y luego en <strong>Finalizar</strong>.</li>
+  </ol>
+  <p>Convierte la columna en su lugar, sin fórmulas auxiliares. Es lo más rápido para una o dos columnas.</p>
+
+  <h2>Arreglo 3: Importar el CSV con la configuración regional correcta</h2>
+  <p>Si tienes un archivo CSV, no le des doble clic. Usa <strong>Datos → Desde el texto/CSV</strong>, elige el archivo y pon <strong>Origen del archivo</strong> en <em>65001: Unicode (UTF-8)</em> para que no se rompan los acentos. Luego haz clic en <strong>Transformar datos</strong>, selecciona las columnas de números y haz clic derecho y usa <strong>Cambiar tipo → Usar configuración regional…</strong> para elegir cómo estaban escritos (por ejemplo <em>Español (España)</em> para <code>1.234,56</code>).</p>
+
+  <h2>Arreglo 4: Cambiar los separadores de Excel un momento</h2>
+  <p><strong>Archivo → Opciones → Avanzadas</strong>, desmarca <strong>Usar separadores del sistema</strong>, pon los separadores de decimales y miles que usa la página y vuelve a pegar. Después regrésalo como estaba, porque afecta a todos los libros.</p>
+
+  <h2>Evitar el problema</h2>
+  <p>Lo más limpio es no meter texto en celdas de números. <a href="{{BASE}}/es/">TableKit Pro</a> revisa cada columna, detecta si usa <code>1,234.56</code> o <code>1.234,56</code>, quita los símbolos de moneda y guarda números, porcentajes y fechas reales en el .xlsx. Las columnas con ceros a la izquierda, como códigos postales o claves (<code>00123</code>), se quedan como texto a propósito.</p>
+</article>

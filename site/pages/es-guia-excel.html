@@ -1,0 +1,56 @@
+<!--{"title":"Exportar una tabla HTML a Excel: 5 formas comparadas","description":"Copiar y pegar, Power Query, IMPORTHTML de Google Sheets, la consola del navegador y extensiones: qué maneja cada método y dónde falla.","path":"/es/guias/exportar-tabla-html-a-excel/","lang":"es","alt":"/guides/export-html-table-to-excel/"}-->
+<article>
+  <h1>Exportar una tabla HTML a Excel: 5 formas comparadas</h1>
+  <p class="meta">Actualizado en diciembre de 2026 · 6 min de lectura</p>
+  <p>Pasar una tabla de una página web a Excel parece un simple pegar. En la práctica aparecen celdas combinadas, números guardados como texto, tablas que cargan con JavaScript y cuadrículas que en realidad no son tablas. Estas son cinco formas, de la más rápida a la más robusta, y para qué caso sirve cada una.</p>
+
+  <h2>1. Copiar y pegar</h2>
+  <p>Selecciona la tabla en el navegador, copia y en Excel usa <strong>Inicio → Pegar → Mantener solo texto</strong> (o <kbd>Ctrl</kbd>+<kbd>Mayús</kbd>+<kbd>V</kbd> en Google Sheets).</p>
+  <ul>
+    <li><strong>Sirve para:</strong> tablas pequeñas y simples que necesitas una vez.</li>
+    <li><strong>Falla cuando:</strong> la página tiene enlaces, imágenes o celdas combinadas (se copia el formato), el sitio bloquea la selección de texto o la tabla es larga y se desplaza dentro de un recuadro (las tablas virtualizadas solo dibujan las filas visibles).</li>
+  </ul>
+
+  <h2>2. Power Query de Excel (Desde la web)</h2>
+  <p>En Excel para Windows o Microsoft 365: <strong>Datos → Obtener datos → De otras fuentes → De la web</strong>, pega la URL, elige la tabla en el Navegador y haz clic en <strong>Cargar</strong>.</p>
+  <ul>
+    <li><strong>Sirve para:</strong> páginas públicas que vas a actualizar seguido. <strong>Datos → Actualizar todo</strong> trae los valores nuevos.</li>
+    <li><strong>Falla cuando:</strong> la tabla se construye con JavaScript después de cargar la página, la página pide iniciar sesión o el sitio bloquea peticiones automáticas. Power Query descarga el HTML original, no lo que ves en tu navegador.</li>
+  </ul>
+
+  <h2>3. IMPORTHTML de Google Sheets</h2>
+  <pre><code>=IMPORTHTML("https://example.com/pagina"; "table"; 1)</code></pre>
+  <p>El último argumento es la posición de la tabla en la página (1 = la primera). En configuraciones con coma decimal, los argumentos se separan con <code>;</code>; con punto decimal, con <code>,</code>.</p>
+  <ul>
+    <li><strong>Sirve para:</strong> tablas en vivo dentro de una hoja compartida.</li>
+    <li><strong>Falla cuando:</strong> la tabla carga con JavaScript (verás "No se pudo obtener la URL" o un resultado vacío), el sitio bloquea los servidores de Google o eliges mal el número de tabla.</li>
+  </ul>
+
+  <h2>4. La consola del navegador</h2>
+  <p>Abre DevTools (<kbd>F12</kbd>), ve a <strong>Console</strong> y ejecuta esta línea, que convierte la primera tabla en texto separado por tabuladores y lo copia:</p>
+  <pre><code>copy([...document.querySelector('table').rows].map(r =&gt; [...r.cells].map(c =&gt; c.innerText.trim()).join('\t')).join('\n'))</code></pre>
+  <p>Luego pega en Excel.</p>
+  <ul>
+    <li><strong>Sirve para:</strong> desarrolladores que necesitan una tabla rápido.</li>
+    <li><strong>Falla cuando:</strong> hay <code>rowspan</code>/<code>colspan</code> (las columnas se recorren), la cuadrícula está hecha con <code>&lt;div&gt;</code> o necesitas repetirlo seguido.</li>
+  </ul>
+
+  <h2>5. Una extensión del navegador</h2>
+  <p>Una extensión lee la tabla tal como la muestra tu navegador, ya con el JavaScript ejecutado y con tu sesión iniciada, justo donde fallan los métodos 2 y 3.</p>
+  <p>Con <a href="{{BASE}}/es/">TableKit</a>: abre la página, haz clic en el ícono y elige <strong>Copiar</strong> o <strong>CSV</strong> (gratis). Las celdas combinadas se rellenan para que las columnas cuadren. <strong>Excel</strong> (Pro) guarda números, porcentajes y fechas reales, para que puedas sumar y filtrar de inmediato.</p>
+  <ul>
+    <li><strong>Sirve para:</strong> uso frecuente, páginas con sesión iniciada, tablas con JavaScript y números con formato local.</li>
+    <li><strong>Cuidado con:</strong> extensiones que suben tus datos. TableKit procesa todo localmente; revisa la política de privacidad de cualquier herramienta que uses con datos del trabajo.</li>
+  </ul>
+
+  <h2>¿Cuál conviene?</h2>
+  <table class="compare">
+    <thead><tr><th>Situación</th><th>Mejor método</th></tr></thead>
+    <tbody>
+      <tr><td>Una tabla pequeña, una vez</td><td>Copiar y pegar</td></tr>
+      <tr><td>Página pública que actualizas cada semana</td><td>Power Query o IMPORTHTML</td></tr>
+      <tr><td>Con inicio de sesión o hecha con JavaScript</td><td>Extensión</td></tr>
+      <tr><td>Números como 1.234,56 que deben seguir siendo números</td><td>Extensión que entienda el formato local, o los <a href="{{BASE}}/es/guias/numeros-como-texto-en-excel/">arreglos de texto a número</a></td></tr>
+    </tbody>
+  </table>
+</article>

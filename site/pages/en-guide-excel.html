@@ -1,0 +1,56 @@
+<!--{"title":"Export an HTML table to Excel: 5 ways compared","description":"Copy-paste, Power Query, Google Sheets IMPORTHTML, the browser console and extensions: what each method handles and where it breaks.","path":"/guides/export-html-table-to-excel/","lang":"en","alt":"/es/guias/exportar-tabla-html-a-excel/"}-->
+<article>
+  <h1>Export an HTML table to Excel: 5 ways compared</h1>
+  <p class="meta">Updated December 2026 · 6 min read</p>
+  <p>Getting a table from a web page into Excel sounds like a single paste. In practice you meet merged cells, numbers stored as text, tables that load with JavaScript and grids that aren't tables at all. Here are five methods, from zero setup to most robust, and the case each one is good for.</p>
+
+  <h2>1. Copy and paste</h2>
+  <p>Select the table in the browser, copy, and in Excel use <strong>Home → Paste → Keep Text Only</strong> (or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> in Google Sheets).</p>
+  <ul>
+    <li><strong>Good for:</strong> small, simple tables you need once.</li>
+    <li><strong>Breaks when:</strong> the page has links, images or merged cells (formatting comes along), the site blocks text selection, or the table is long and scrolls inside a box (virtualized tables only render visible rows).</li>
+  </ul>
+
+  <h2>2. Excel Power Query (From Web)</h2>
+  <p>In Excel for Windows or Microsoft 365: <strong>Data → Get Data → From Other Sources → From Web</strong>, paste the URL, pick the table in the Navigator and click <strong>Load</strong>.</p>
+  <ul>
+    <li><strong>Good for:</strong> public pages you'll refresh regularly. <strong>Data → Refresh All</strong> pulls the latest values.</li>
+    <li><strong>Breaks when:</strong> the table is built by JavaScript after the page loads, the page needs a login, or the site blocks automated requests. Power Query fetches the raw HTML, not what you see in your browser.</li>
+  </ul>
+
+  <h2>3. Google Sheets IMPORTHTML</h2>
+  <pre><code>=IMPORTHTML("https://example.com/page", "table", 1)</code></pre>
+  <p>The last argument is the table's position on the page (1 = first table). In locales that use a decimal comma, separate arguments with <code>;</code>.</p>
+  <ul>
+    <li><strong>Good for:</strong> live tables in a shared sheet.</li>
+    <li><strong>Breaks when:</strong> the table loads with JavaScript (you'll get "Could not fetch url" or an empty result), the site blocks Google's servers, or you guess the wrong table number.</li>
+  </ul>
+
+  <h2>4. The browser console</h2>
+  <p>Open DevTools (<kbd>F12</kbd>), go to <strong>Console</strong> and run a one-liner that turns the first table into tab-separated text and copies it:</p>
+  <pre><code>copy([...document.querySelector('table').rows].map(r =&gt; [...r.cells].map(c =&gt; c.innerText.trim()).join('\t')).join('\n'))</code></pre>
+  <p>Then paste into Excel.</p>
+  <ul>
+    <li><strong>Good for:</strong> developers who need one table fast.</li>
+    <li><strong>Breaks when:</strong> cells use <code>rowspan</code>/<code>colspan</code> (columns shift), the grid is made of <code>&lt;div&gt;</code> elements, or you need to repeat it often.</li>
+  </ul>
+
+  <h2>5. A browser extension</h2>
+  <p>An extension reads the table exactly as your browser shows it, after JavaScript has run and with your login, which is where methods 2 and 3 fail.</p>
+  <p>With <a href="{{BASE}}/">TableKit</a>: open the page, click the icon, and choose <strong>Copy</strong> or <strong>CSV</strong> (free). Merged cells are filled in so columns line up. <strong>Excel</strong> (Pro) writes real numbers, percentages and dates, so you can sum and filter immediately.</p>
+  <ul>
+    <li><strong>Good for:</strong> regular use, logged-in pages, JavaScript tables, locale-formatted numbers.</li>
+    <li><strong>Watch for:</strong> extensions that upload your data. TableKit processes everything locally; check the privacy policy of any tool you use with work data.</li>
+  </ul>
+
+  <h2>Which one should you use?</h2>
+  <table class="compare">
+    <thead><tr><th>Situation</th><th>Best method</th></tr></thead>
+    <tbody>
+      <tr><td>One small table, once</td><td>Copy and paste</td></tr>
+      <tr><td>Public page you refresh weekly</td><td>Power Query or IMPORTHTML</td></tr>
+      <tr><td>Behind a login or built with JavaScript</td><td>Extension</td></tr>
+      <tr><td>Numbers like 1.234,56 that must stay numbers</td><td>Extension with locale parsing, or the <a href="{{BASE}}/guides/fix-numbers-stored-as-text/">text-to-number fixes</a></td></tr>
+    </tbody>
+  </table>
+</article>

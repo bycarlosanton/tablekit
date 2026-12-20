@@ -1,0 +1,39 @@
+<!--{"title":"Turn a web table into Markdown","description":"Markdown table syntax, the characters that break it (pipes, line breaks, merged cells) and quick ways to convert a web table for a README, docs or an AI prompt.","path":"/guides/web-table-to-markdown/","lang":"en","alt":"/es/guias/tabla-web-a-markdown/"}-->
+<article>
+  <h1>Turn a web table into Markdown</h1>
+  <p class="meta">Updated December 2026 · 4 min read</p>
+  <p>Markdown tables show up everywhere: GitHub READMEs, documentation sites, Notion and Obsidian notes, and prompts you paste into AI assistants, which read a clean Markdown table far better than a jumble of copied cells. Here is the syntax, what breaks it, and how to convert a table from a web page.</p>
+
+  <h2>The syntax</h2>
+  <pre><code>| Product     | Price    | Change |
+| ---         | ---:     | ---:   |
+| Notebook A5 | 4.99     | 12.4%  |
+| Gel pens    | 3.89     | -3.1%  |</code></pre>
+  <ul>
+    <li>The second row is required. It separates the header from the body.</li>
+    <li><code>---:</code> right-aligns a column, <code>:---:</code> centers it. Right-align numbers so they're easy to compare.</li>
+    <li>Spaces for alignment are optional; the renderer ignores them.</li>
+  </ul>
+
+  <h2>What breaks a Markdown table</h2>
+  <ul>
+    <li><strong>Pipes inside a cell.</strong> A <code>|</code> starts a new column. Escape it as <code>\|</code>.</li>
+    <li><strong>Line breaks inside a cell.</strong> A new line ends the row. Replace it with a space or with <code>&lt;br&gt;</code> (GitHub renders it).</li>
+    <li><strong>Merged cells.</strong> Markdown has no <code>rowspan</code> or <code>colspan</code>. Repeat the value in each cell or leave the extra cells empty, otherwise rows have different lengths and columns shift.</li>
+    <li><strong>Missing cells.</strong> Every row should have the same number of pipes as the header.</li>
+  </ul>
+
+  <h2>Option 1: A spreadsheet in the middle</h2>
+  <p>Paste the table into Google Sheets or Excel, clean it there, then copy the range and paste it into a converter such as the open-source "Table to Markdown" tools, or use a formula that joins columns with <code>" | "</code>. It works, but every round trip risks losing characters.</p>
+
+  <h2>Option 2: A small script</h2>
+  <p>In the browser console (<kbd>F12</kbd> → Console), this copies the first table as Markdown, escaping pipes and flattening line breaks:</p>
+  <pre><code>copy((rows =&gt; [rows[0], rows[0].map(() =&gt; '---'), ...rows.slice(1)].map(r =&gt; '| ' + r.join(' | ') + ' |').join('\n'))([...document.querySelector('table').rows].map(r =&gt; [...r.cells].map(c =&gt; c.innerText.trim().replace(/\|/g, '\\|').replace(/\n+/g, ' ')))))</code></pre>
+  <p>It doesn't handle merged cells, so check rows with <code>rowspan</code> or <code>colspan</code>.</p>
+
+  <h2>Option 3: An extension</h2>
+  <p><a href="{{BASE}}/">TableKit Pro</a> exports any table on the page to a <code>.md</code> file. It fills merged cells so every row has the same columns, escapes pipes, turns line breaks into <code>&lt;br&gt;</code>, and lets you drop or rename columns first, which is handy when you only want three columns in a prompt.</p>
+
+  <h2>Tip for AI prompts</h2>
+  <p>Keep only the columns the question needs and give the table a one-line title above it. Fewer columns mean fewer tokens and fewer chances for the model to mix up values. Say what the units are ("prices in USD, growth in %") right above the table.</p>
+</article>

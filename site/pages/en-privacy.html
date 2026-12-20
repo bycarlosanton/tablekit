@@ -1,0 +1,41 @@
+<!--{"title":"Privacy policy – TableKit","description":"TableKit processes tables in your browser. No account, no analytics, no data sold. The only network request is the Gumroad license check for Pro.","path":"/privacy/","lang":"en","alt":"/es/privacidad/"}-->
+<article>
+  <h1>Privacy policy</h1>
+  <p class="meta">Effective December 20, 2026</p>
+  <p>TableKit is a Chrome extension that exports tables from web pages. It is built so that your data stays on your computer.</p>
+
+  <h2>What TableKit reads</h2>
+  <p>When you click the TableKit icon, it reads the tables on the tab you are viewing, using Chrome's <code>activeTab</code> and <code>scripting</code> permissions. It does not run on any page until you click it, and it never changes the page. Tables are converted to CSV, Excel, Markdown or JSON inside your browser and saved only where you choose to save them.</p>
+
+  <h2>What TableKit stores</h2>
+  <p>Using Chrome's synced extension storage (<code>chrome.storage.sync</code>), TableKit keeps:</p>
+  <ul>
+    <li>Your settings (number format and CSV separator).</li>
+    <li>If you activate Pro: your license key, its status and the dates it was last checked.</li>
+  </ul>
+  <p>Chrome may sync this storage across browsers where you are signed in with the same Google account. You can remove the license with "Remove license from this browser" and remove everything by uninstalling the extension.</p>
+
+  <h2>What TableKit sends</h2>
+  <p>TableKit makes one kind of network request: when you activate a Pro license, and about once a week afterwards, it sends your license key and the product identifier to Gumroad (<code>https://api.gumroad.com/v2/licenses/verify</code>) to confirm the purchase is valid and not refunded. Gumroad's own privacy policy applies to that request and to your purchase.</p>
+  <p>TableKit never sends the content of any page or table anywhere. It has no server of its own, no analytics, no advertising and no tracking.</p>
+
+  <h2>What we never do</h2>
+  <ul>
+    <li>We do not collect personally identifiable information, browsing history, page content or keystrokes.</li>
+    <li>We do not sell or transfer user data to third parties.</li>
+    <li>We do not use or transfer user data for purposes unrelated to the extension's single purpose (exporting tables).</li>
+    <li>We do not use or transfer user data to determine creditworthiness or for lending.</li>
+  </ul>
+
+  <h2>Purchases</h2>
+  <p>Pro is sold by Gumroad. Your name, email and payment details are handled by Gumroad and its payment processors, not by TableKit. We receive the sale record Gumroad provides to sellers, which we use only to deliver your license, answer support requests and process refunds.</p>
+
+  <h2>This website</h2>
+  <p>This site is hosted on GitHub Pages. It sets no cookies and uses no analytics. GitHub may keep standard server logs (such as IP addresses) as described in GitHub's privacy statement.</p>
+
+  <h2>Support emails</h2>
+  <p>If you write to support, we use your message and email address only to answer you, and delete them when they are no longer needed.</p>
+
+  <h2>Changes and contact</h2>
+  <p>If this policy changes, the new version will be posted here with a new effective date. Questions: {{SUPPORT_EMAIL}}.</p>
+</article>
