@@ -38,3 +38,9 @@ Por qué: la herramienta de esta sesión solo permite crear repositorios privado
 
 ## 2026-12-20 — Producto de Gumroad, enlace de compra y correo de soporte quedan como marcadores
 Por qué: dependen de cuentas de Carlos. Se cambian en src/config.js; mientras tengan "REPLACE_", la extensión dice que la venta de Pro abre pronto y todo lo gratis funciona.
+
+## 2026-12-20 — Reembolso de 14 días sin preguntas
+Por qué: es lo habitual en extensiones de pago único, da confianza para comprar y evita disputas (que cuestan más que un reembolso). La extensión apaga Pro en licencias reembolsadas.
+
+## 2026-12-20 — La prueba de compra se hace como creador con sesión iniciada
+Por qué: Gumroad no cobra las compras del propio creador y advierte que pagar con tarjeta real puede suspender la cuenta. El código de descuento del 100% queda como alternativa.
