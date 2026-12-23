@@ -281,6 +281,18 @@ function licenseErrorText(code) {
   return t(map[code] || 'licenseOffline');
 }
 
+// Firefox only: built-in data collection consent for the license check.
+// Chrome and Edge have no `browser` global, so this resolves to true there.
+function requestLicenseConsent() {
+  const api = globalThis.browser?.permissions;
+  if (!api?.request) return Promise.resolve(true);
+  try {
+    return api.request({ data_collection: ['authenticationInfo'] }).catch(() => true);
+  } catch {
+    return Promise.resolve(true);
+  }
+}
+
 // ---------- actions ----------
 
 function showUpsell() {
@@ -431,9 +443,17 @@ async function init() {
   });
   $('#license-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    // Firefox asks the user to allow sending the key to Gumroad. The request
+    // must start inside the click handler, before any await.
+    const consent = requestLicenseConsent();
     const key = $('#license-key').value;
     const el = $('#license-state');
     el.className = 'muted';
+    if (!(await consent)) {
+      el.className = 'error';
+      el.textContent = t('licenseConsentNeeded');
+      return;
+    }
     el.textContent = t('checking');
     const res = await chrome.runtime.sendMessage({ type: 'license:activate', key });
     if (res?.pro) {

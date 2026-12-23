@@ -16,9 +16,20 @@ async function saveState(state) {
   await chrome.storage.sync.set({ [STORAGE_KEY]: state });
 }
 
+// Firefox: only contact Gumroad while the user allows sending the license key.
+async function mayContactGumroad() {
+  const api = globalThis.browser?.permissions;
+  if (!api?.contains) return true;
+  try {
+    return await api.contains({ data_collection: ['authenticationInfo'] });
+  } catch {
+    return true;
+  }
+}
+
 async function currentStatus({ force = false } = {}) {
   let state = await loadState();
-  if (isGumroadConfigured() && state.status === 'active') {
+  if (isGumroadConfigured() && state.status === 'active' && (await mayContactGumroad())) {
     const next = await revalidate(state, { productId: CONFIG.GUMROAD_PRODUCT_ID, force });
     if (next !== state) {
       state = next;

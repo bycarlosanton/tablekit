@@ -13,7 +13,8 @@ const base = config.baseUrl.replace(/\/$/, '');
 const T = {
   en: {
     nav: [['/', 'Home'], ['/guides/', 'Guides'], ['/#faq', 'FAQ'], ['/#pricing', 'Pricing']],
-    other: 'Español', install: 'Add to Chrome — free', soon: 'Coming soon to the Chrome Web Store',
+    other: 'Español', soon: 'Coming soon to Edge and Firefox',
+    stores: { edgeUrl: 'Get it for Edge — free', firefoxUrl: 'Get it for Firefox — free', chromeWebStoreUrl: 'Get it for Chrome — free' },
     buy: `Get Pro — ${config.price} once`, salesSoon: 'Pro sales open soon',
     footer: [['/privacy/', 'Privacy'], ['/terms/', 'Terms'], ['/refunds/', 'Refunds']],
     support: 'Support', noSupport: 'Support address coming soon',
@@ -21,7 +22,8 @@ const T = {
   },
   es: {
     nav: [['/es/', 'Inicio'], ['/es/guias/', 'Guías'], ['/es/#faq', 'Preguntas'], ['/es/#precio', 'Precio']],
-    other: 'English', install: 'Agregar a Chrome — gratis', soon: 'Muy pronto en la Chrome Web Store',
+    other: 'English', soon: 'Muy pronto en Edge y Firefox',
+    stores: { edgeUrl: 'Instalar en Edge — gratis', firefoxUrl: 'Instalar en Firefox — gratis', chromeWebStoreUrl: 'Instalar en Chrome — gratis' },
     buy: `Obtener Pro — ${config.price} una vez`, salesSoon: 'La venta de Pro abre pronto',
     footer: [['/es/privacidad/', 'Privacidad'], ['/es/terminos/', 'Términos'], ['/es/reembolsos/', 'Reembolsos']],
     support: 'Soporte', noSupport: 'Correo de soporte muy pronto',
@@ -36,8 +38,9 @@ const href = (p) => `${base}${p}`;
 
 function buttons(lang) {
   const t = T[lang];
-  const install = config.chromeWebStoreUrl
-    ? `<a class="btn btn-primary" href="${esc(config.chromeWebStoreUrl)}" rel="noopener">${t.install}</a>`
+  const live = Object.entries(t.stores).filter(([key]) => config[key]);
+  const install = live.length
+    ? live.map(([key, label], i) => `<a class="btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}" href="${esc(config[key])}" rel="noopener">${label}</a>`).join('')
     : `<span class="btn btn-disabled" aria-disabled="true">${t.soon}</span>`;
   const buy = config.gumroadUrl
     ? `<a class="btn btn-secondary" href="${esc(config.gumroadUrl)}" rel="noopener">${t.buy}</a>`

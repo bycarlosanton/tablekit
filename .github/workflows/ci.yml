@@ -21,8 +21,10 @@ jobs:
       - run: npm ci
       - name: Unit tests
         run: npm test
-      - name: Policy checks and build
+      - name: Policy checks and build (Chrome, Edge, Firefox)
         run: npm run build
+      - name: Firefox add-on lint (Mozilla web-ext)
+        run: npm run lint:firefox
       - name: Install Chromium for the browser test
         run: npx playwright install --with-deps chromium
       - name: Load the extension in Chromium

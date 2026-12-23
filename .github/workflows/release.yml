@@ -26,12 +26,13 @@ jobs:
           if [ "v$V" != "$GITHUB_REF_NAME" ]; then echo "Tag $GITHUB_REF_NAME does not match manifest version $V"; exit 1; fi
       - run: npm test
       - run: npm run build
+      - run: npm run lint:firefox
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/tablekit-*.zip --title "TableKit $GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" dist/tablekit-*-chrome.zip dist/tablekit-*-edge.zip dist/tablekit-*-firefox.zip --title "TableKit $GITHUB_REF_NAME" --generate-notes
       - name: Upload and submit to the Chrome Web Store (optional)
         env:
           CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
@@ -41,7 +42,7 @@ jobs:
           CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
         run: |
           if [ -z "$CWS_REFRESH_TOKEN" ] || [ -z "$CWS_EXTENSION_ID" ] || [ -z "$CWS_PUBLISHER_ID" ]; then
-            echo "Chrome Web Store secrets not set: upload dist/tablekit-*.zip by hand (see MAINTENANCE.md)."
+            echo "Chrome Web Store secrets not set: upload dist/tablekit-*-chrome.zip by hand (see MAINTENANCE.md)."
             exit 0
           fi
-          node scripts/cws-publish.mjs dist/tablekit-*.zip
+          node scripts/cws-publish.mjs dist/tablekit-*-chrome.zip

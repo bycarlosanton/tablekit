@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { extractTablesInPage } from '../../src/lib/extract.js';
 
 const root = new URL('../..', import.meta.url).pathname;
-const extPath = join(root, 'dist', 'extension');
+const extPath = join(root, 'dist', 'chrome');
 const userDataDir = mkdtempSync(join(tmpdir(), 'tablekit-'));
 const errors = [];
 

@@ -10,10 +10,12 @@ Everything here works without any paid service. Commands assume Node 22.
    ```bash
    git tag v1.0.1 && git push origin v1.0.1
    ```
-5. The **Release** workflow tests, builds, loads the extension in Chromium and creates a GitHub Release with `tablekit-1.0.1.zip`.
-6. If the Chrome Web Store secrets exist, it also uploads and submits the zip for review. If not, download the zip from the release and upload it in the Developer Dashboard (**Package → Upload new package**, then **Submit for review**).
+5. The **Release** workflow tests, builds, lints the Firefox package, loads the extension in Chromium and creates a GitHub Release with three zips: `-chrome`, `-edge` and `-firefox`.
+6. **Edge:** Partner Center → TableKit → **Packages → Replace** with the `-edge.zip`, then **Publish**.
+7. **Firefox:** Developer Hub → TableKit → **Upload New Version** with the `-firefox.zip`, then **Submit Version**.
+8. **Chrome (once listed):** if the Chrome Web Store secrets exist, the workflow uploads and submits the `-chrome.zip` itself; otherwise upload it in the Developer Dashboard (**Package → Upload new package**, then **Submit for review**).
 
-The Chrome Web Store rejects a version number that isn't higher than the published one.
+Every store rejects a version number that isn't higher than the published one. Never change the Firefox add-on ID (`tablekit@bycarlosanton.github.io` in `scripts/manifests.mjs`): Firefox would treat it as a different add-on and users would stop getting updates.
 
 ## Automatic publishing (optional)
 The release workflow uses the Chrome Web Store API v2. One-time setup, all free:

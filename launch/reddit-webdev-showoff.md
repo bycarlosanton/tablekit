@@ -8,7 +8,7 @@
 [Showoff Saturday] Exporting HTML tables to .xlsx in the browser with zero dependencies
 
 **Body:**
-I wrote a Chrome extension that reads `<table>` elements (and ARIA `role="grid"` divs) and exports them, and the most fun part was writing the .xlsx without a library.
+I wrote a browser extension (Edge, Firefox, Chrome) that reads `<table>` elements (and ARIA `role="grid"` divs) and exports them, and the most fun part was writing the .xlsx without a library.
 
 Some notes in case they help someone:
 - An .xlsx is a ZIP of XML files. You need `[Content_Types].xml`, `_rels/.rels`, `xl/workbook.xml`, its rels, `xl/styles.xml` and one `xl/worksheets/sheetN.xml` per sheet. Using inline strings (`t="inlineStr"`) avoids the shared strings table.

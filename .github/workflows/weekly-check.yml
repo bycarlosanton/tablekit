@@ -30,6 +30,10 @@ jobs:
         id: build
         continue-on-error: true
         run: npm run build
+      - name: Firefox lint
+        id: fflint
+        continue-on-error: true
+        run: npm run lint:firefox
       - name: Browser test
         id: e2e
         continue-on-error: true
@@ -52,7 +56,7 @@ jobs:
           echo "gumroad -> $code $json"
           echo "$json" | grep -q '"success":false' && [ "$code" -lt 500 ]
       - name: Report problems
-        if: steps.unit.outcome == 'failure' || steps.build.outcome == 'failure' || steps.e2e.outcome == 'failure' || steps.site.outcome == 'failure' || steps.gumroad.outcome == 'failure'
+        if: steps.unit.outcome == 'failure' || steps.build.outcome == 'failure' || steps.fflint.outcome == 'failure' || steps.e2e.outcome == 'failure' || steps.site.outcome == 'failure' || steps.gumroad.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -61,6 +65,7 @@ jobs:
 
           - Unit tests: ${{ steps.unit.outcome }}
           - Build and policy checks: ${{ steps.build.outcome }}
+          - Firefox lint: ${{ steps.fflint.outcome }}
           - Extension loads in Chromium: ${{ steps.e2e.outcome }}
           - Website responds: ${{ steps.site.outcome }}
           - Gumroad license API responds: ${{ steps.gumroad.outcome }}

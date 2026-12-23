@@ -1,6 +1,6 @@
 # Manual test list
 
-Run before every release. Load `dist/extension` with **chrome://extensions → Developer mode → Load unpacked**.
+Run before every release. Chrome/Edge: load `dist/chrome` (or `dist/edge`) with **chrome://extensions** or **edge://extensions → Developer mode → Load unpacked**. Firefox: **about:debugging#/runtime/this-firefox → Load Temporary Add-on** and pick the `-firefox.zip`.
 
 ## Install
 - [ ] The extension loads with no red "Errors" button on chrome://extensions.
@@ -37,3 +37,9 @@ Run before every release. Load `dist/extension` with **chrome://extensions → D
 ## Look and accessibility
 - [ ] Light and dark mode are readable.
 - [ ] Every control is reachable with Tab and shows a visible focus ring.
+
+## Firefox only
+- [ ] The add-on loads in about:debugging with no errors, and the welcome page opens.
+- [ ] Copy and CSV work on a page with tables (check that the CSV actually lands in Downloads).
+- [ ] Clicking Activate shows Firefox's permission prompt for sending the license key; choosing Don't allow shows the "Pro needs your permission" message and sends nothing.
+- [ ] After allowing, a valid test key unlocks Pro.

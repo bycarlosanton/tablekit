@@ -17,7 +17,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 const server = createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   let p = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, '');
-  const file = p.startsWith('/ext/') ? join(root, 'dist', 'extension', p.slice(5)) : join(root, 'scripts', 'screens', p.slice(1));
+  const file = p.startsWith('/ext/') ? join(root, 'dist', 'chrome', p.slice(5)) : join(root, 'scripts', 'screens', p.slice(1));
   if (!existsSync(file)) {
     res.writeHead(404).end();
     return;

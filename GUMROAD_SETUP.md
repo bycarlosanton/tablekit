@@ -19,7 +19,7 @@ Fuentes de Gumroad usadas: [License keys](https://gumroad.com/help/article/76-li
 ```
 Turn any table on a web page into a clean Excel file in one click.
 
-TableKit is a Chrome extension. The free version copies tables and exports CSV with no row limit. TableKit Pro unlocks:
+TableKit is a browser extension for Edge, Firefox and Chrome. The free version copies tables and exports CSV with no row limit. TableKit Pro unlocks:
 
 • Excel (.xlsx) with real numbers, percentages, money and dates, so SUM and filters just work
 • Understands both 1,234.56 and 1.234,56 (English and Spanish/European formats)
@@ -32,13 +32,13 @@ Private by design: tables are processed in your browser and never uploaded. No a
 
 One payment, no subscription. Updates included.
 
-How to activate: install TableKit from the Chrome Web Store, open it on any page, click "Pro license", paste the license key from your receipt and click Activate.
+How to activate: install TableKit from your browser's add-on store, open it on any page, click "Pro license", paste the license key from your receipt and click Activate.
 
 —
 
 Convierte cualquier tabla de una página web en un Excel limpio con un clic.
 
-TableKit es una extensión de Chrome. La versión gratis copia tablas y exporta CSV sin límite de filas. TableKit Pro desbloquea:
+TableKit es una extensión para Edge, Firefox y Chrome. La versión gratis copia tablas y exporta CSV sin límite de filas. TableKit Pro desbloquea:
 
 • Excel (.xlsx) con números, porcentajes, dinero y fechas reales, para que SUMA y los filtros funcionen
 • Entiende 1,234.56 y 1.234,56 (formatos de inglés y de español)
@@ -51,7 +51,7 @@ Privado por diseño: las tablas se procesan en tu navegador y nunca se suben. Si
 
 Un solo pago, sin suscripción. Actualizaciones incluidas.
 
-Cómo activarlo: instala TableKit desde la Chrome Web Store, ábrelo en cualquier página, haz clic en "Licencia Pro", pega la clave de tu recibo y haz clic en Activar.
+Cómo activarlo: instala TableKit desde la tienda de extensiones de tu navegador, ábrelo en cualquier página, haz clic en "Licencia Pro", pega la clave de tu recibo y haz clic en Activar.
 ```
 
 **Summary / resumen corto (si Gumroad lo pide):**
@@ -74,7 +74,7 @@ Texto para poner arriba del bloque de licencia, en **Content**:
 ```
 Thanks for buying TableKit Pro!
 
-1. Install TableKit: (Chrome Web Store link — I'll add it when the listing is live)
+1. Install TableKit for your browser (Edge, Firefox or Chrome): links on https://bycarlosanton.github.io/tablekit/
 2. Click the TableKit icon on any page → "Pro license".
 3. Paste the key below and click Activate.
 
@@ -84,7 +84,7 @@ Need help? Write to the support address on the website and include this key.
 
 ¡Gracias por comprar TableKit Pro!
 
-1. Instala TableKit: (enlace de la Chrome Web Store, se agrega cuando la ficha esté publicada)
+1. Instala TableKit en tu navegador (Edge, Firefox o Chrome): enlaces en https://bycarlosanton.github.io/tablekit/es/
 2. Haz clic en el ícono de TableKit en cualquier página → "Licencia Pro".
 3. Pega la clave de abajo y haz clic en Activar.
 
@@ -94,8 +94,8 @@ Need help? Write to the support address on the website and include this key.
 ## 5. Mensaje después de la compra (Receipt / "Custom message" en Settings del producto)
 
 ```
-Your license key is in this receipt. Open TableKit → "Pro license" → paste it → Activate. It works in every Chrome where you're signed in with the same Google account.
-Tu clave de licencia está en este recibo. Abre TableKit → "Licencia Pro" → pégala → Activar. Funciona en todos tus Chrome donde uses la misma cuenta de Google.
+Your license key is in this receipt. Open TableKit → "Pro license" → paste it → Activate. Paste it once in each browser where you use TableKit.
+Tu clave de licencia está en este recibo. Abre TableKit → "Licencia Pro" → pégala → Activar. Pégala una vez en cada navegador donde uses TableKit.
 ```
 
 ## 6. Política de reembolso

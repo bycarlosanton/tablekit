@@ -5,10 +5,10 @@ Review on the first Monday of the month. Write the numbers in the table at the b
 ## Where to look
 | Metric | Where |
 |---|---|
-| Weekly installs, uninstalls, weekly active users | Chrome Web Store Developer Dashboard → item → **Stats** |
+| Weekly installs, uninstalls, weekly active users | Edge: Partner Center → TableKit → **Analytics**. Firefox: Developer Hub → TableKit → **Statistics** (users and downloads). Chrome (later): Developer Dashboard → **Stats** |
 | Rating and number of reviews; new reviews to answer | Dashboard → **Ratings & reviews** (and the public listing) |
 | Impressions and listing page views (search traffic) | Dashboard → **Stats → Acquisition** (store listing views) |
-| Keyword positions | Search the Chrome Web Store in a private window for each keyword below and note TableKit's position (1–50, or "not in top 50") |
+| Keyword positions | Search the Edge Add-ons store and addons.mozilla.org (and the Chrome Web Store once listed) in a private window for each keyword below and note TableKit's position (1–50, or "not in top 50") |
 | Sales, revenue, refunds, conversion | Gumroad → **Analytics** and **Sales** (filter refunded) |
 | Website visits (optional) | Only if Cloudflare Web Analytics is added; none by default |
 | Open issues and support emails | GitHub issues; Gmail label "TableKit" |

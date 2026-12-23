@@ -15,7 +15,7 @@ What I tried to get right:
 
 Free: copy and CSV with no row limit. Pro (one-time $9 via Gumroad): Excel, Markdown, JSON, column picker, all tables in one workbook.
 
-Link: {{CWS_URL}}
+Link: {{STORE_LINKS}}
 Source: https://github.com/bycarlosanton/tablekit
 
 For other extension devs: I went with a Gumroad license key checked weekly with a 14-day offline grace period instead of a backend. Happy to share how that's set up if it's useful, and I'd really like to hear what you'd change in the popup UX.

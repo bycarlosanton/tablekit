@@ -150,7 +150,7 @@
     "message": "Couldn't copy. Try the CSV button instead."
   },
   "cannotRead": {
-    "message": "Chrome doesn't let extensions read this page (browser settings, the Chrome Web Store and PDF viewers are protected). Open a regular web page and try again."
+    "message": "Your browser doesn't let extensions read this page (settings pages, add-on stores and PDF viewers are protected). Open a regular web page and try again."
   },
   "noTables": {
     "message": "No tables found. If the table loads as you scroll, scroll to it and click the TableKit icon again."
@@ -177,7 +177,7 @@
     "message": "Open a page that has a table (prices, schedules, stats, reports…)."
   },
   "welcomeStep2": {
-    "message": "Click the TableKit icon in the toolbar. Tip: pin it from the puzzle-piece menu so it's always visible."
+    "message": "Click the TableKit icon in the toolbar. Tip: pin it from the extensions (puzzle-piece) menu so it's always visible."
   },
   "welcomeStep3": {
     "message": "Choose Copy to paste into Excel or Google Sheets, or download a CSV."
@@ -217,5 +217,8 @@
   },
   "sampleDate": {
     "message": "Date"
+  },
+  "licenseConsentNeeded": {
+    "message": "Pro needs your permission to send the license key to Gumroad for checking. Click Activate again and choose Allow."
   }
 }

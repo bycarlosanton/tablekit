@@ -59,3 +59,12 @@ Por qué: corre gratis, sin depender de esta sesión. Prueba, compila, carga la 
 
 ## 2026-12-20 — Prueba real de licencia en CI con un secret
 Por qué: desde este entorno no se puede llamar a api.gumroad.com. Si el dueño guarda la clave de la compra de prueba como secret TEST_LICENSE_KEY, el CI activa Pro en Chromium contra Gumroad de verdad. La clave nunca se escribe en el repositorio.
+
+## 2026-12-23 — Lanzar primero en Edge y Firefox; Chrome después
+Por qué: el dueño decidió no gastar por ahora en el registro de la Chrome Web Store. Microsoft indica que registrarse y enviar extensiones a Edge es gratis, y Firefox solo pide una cuenta de Mozilla. El código es el mismo: el build genera un paquete por tienda. El de Chrome queda listo para más adelante.
+
+## 2026-12-23 — Paquete de Firefox con manifest propio
+Por qué: Firefox usa `background.scripts` en lugar de service worker, necesita un ID fijo (`tablekit@bycarlosanton.github.io`) y, desde noviembre de 2025, todo add-on nuevo en AMO debe declarar su recolección de datos. La clave de licencia se declara como `authenticationInfo` opcional y se pide permiso solo al hacer clic en Activar, así los usuarios gratis no ven ningún aviso. Mínimo Firefox 140 (escritorio) y 142 (Android). Pasa `web-ext lint` sin advertencias y el CI lo revisa en cada cambio.
+
+## 2026-12-23 — Textos sin "Chrome" en la extensión y la web
+Por qué: el mismo producto corre en tres navegadores; los mensajes de error, la web y la política de privacidad hablan del "navegador".

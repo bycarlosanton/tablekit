@@ -7,11 +7,11 @@
 **Tagline (51/60):** Export any web table to Excel, CSV or Markdown
 
 **Description (≈430/500):**
-TableKit is a Chrome extension that finds every table on the page you're reading and copies it to Excel or Google Sheets, or saves it as CSV. Merged cells are filled in, accents don't break, and nothing is uploaded. Pro (a one-time $9) writes real .xlsx files where numbers, percentages, money and dates stay numbers, including European formats like 1.234,56, plus Markdown, JSON and a column picker.
+TableKit is a browser extension for Edge and Firefox (Chrome soon) that finds every table on the page you're reading and copies it to Excel or Google Sheets, or saves it as CSV. Merged cells are filled in, accents don't break, and nothing is uploaded. Pro (a one-time $9) writes real .xlsx files where numbers, percentages, money and dates stay numbers, including European formats like 1.234,56, plus Markdown, JSON and a column picker.
 
-**Links:** {{CWS_URL}} · https://bycarlosanton.github.io/tablekit/
+**Links:** {{STORE_LINKS}} · https://bycarlosanton.github.io/tablekit/
 
-**Tags (3):** Chrome Extensions · Productivity · Spreadsheets
+**Tags (3):** Browser Extensions · Productivity · Spreadsheets
 
 **Images:**
 - Logo: `launch/assets/ph-logo-240.png`

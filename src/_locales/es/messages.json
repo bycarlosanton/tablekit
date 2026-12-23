@@ -150,7 +150,7 @@
     "message": "No se pudo copiar. Prueba con el botón CSV."
   },
   "cannotRead": {
-    "message": "Chrome no deja que las extensiones lean esta página (la configuración del navegador, la Chrome Web Store y los visores de PDF están protegidos). Abre una página web normal e inténtalo de nuevo."
+    "message": "Tu navegador no deja que las extensiones lean esta página (las páginas de configuración, las tiendas de extensiones y los visores de PDF están protegidos). Abre una página web normal e inténtalo de nuevo."
   },
   "noTables": {
     "message": "No encontramos tablas. Si la tabla aparece al hacer scroll, baja hasta ella y vuelve a hacer clic en el ícono de TableKit."
@@ -177,7 +177,7 @@
     "message": "Abre una página que tenga una tabla (precios, horarios, estadísticas, reportes…)."
   },
   "welcomeStep2": {
-    "message": "Haz clic en el ícono de TableKit en la barra. Consejo: fíjalo desde el menú de la pieza de rompecabezas para tenerlo siempre a la vista."
+    "message": "Haz clic en el ícono de TableKit en la barra. Consejo: fíjalo desde el menú de extensiones (la pieza de rompecabezas) para tenerlo siempre a la vista."
   },
   "welcomeStep3": {
     "message": "Elige Copiar para pegar en Excel o Google Sheets, o descarga un CSV."
@@ -217,5 +217,8 @@
   },
   "sampleDate": {
     "message": "Fecha"
+  },
+  "licenseConsentNeeded": {
+    "message": "Pro necesita tu permiso para enviar la clave de licencia a Gumroad y revisarla. Vuelve a hacer clic en Activar y elige Permitir."
   }
 }

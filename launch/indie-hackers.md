@@ -3,10 +3,10 @@
 **Rules to check before posting:** post in the relevant group (for example "Show IH" or a product launch group if available) and follow its posting guidelines shown on the group page; Indie Hackers favours posts that share lessons, not plain ads.
 
 **Title:**
-Launching a freemium Chrome extension with $5 total spend: what I set up and what I'm measuring
+Launching a freemium browser extension with $0 total spend: what I set up and what I'm measuring
 
 **Body:**
-I'm launching TableKit, a Chrome extension that exports web tables to Excel, CSV and Markdown. The whole thing cost $5 (the Chrome Web Store developer fee) and costs $0 a month to run.
+I'm launching TableKit, a browser extension that exports web tables to Excel, CSV and Markdown. It's live on the free Edge and Firefox stores first; the whole thing cost $0 to launch and costs $0 a month to run.
 
 The setup:
 - Free tier that's genuinely useful (copy + CSV, no limits) and a one-time $9 Pro.
@@ -20,4 +20,4 @@ Why tables? The market leader charges a yearly subscription and its reviews comp
 
 If you've sold a Chrome extension, I'd love to know what moved your conversion most.
 
-{{CWS_URL}} · https://bycarlosanton.github.io/tablekit/
+{{STORE_LINKS}} · https://bycarlosanton.github.io/tablekit/
