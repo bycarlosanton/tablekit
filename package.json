@@ -16,7 +16,7 @@
     "lint:firefox": "web-ext lint --source-dir dist/firefox --warnings-as-errors"
   },
   "devDependencies": {
-    "playwright": "1.66.0",
+    "playwright": "1.66.1",
     "web-ext": "10.10.0"
   }
 }
